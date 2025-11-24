@@ -79,4 +79,3 @@ public interface CertificateRepository {
         private String notes;
     }
 }
-
