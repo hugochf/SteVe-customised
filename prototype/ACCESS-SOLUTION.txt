@@ -1,0 +1,94 @@
+╔══════════════════════════════════════════════════════════════════╗
+║          🌐 HOW TO ACCESS YOUR PROTOTYPE                         ║
+║     http://54.248.208.140:8889/InstallCertificate.html          ║
+╚══════════════════════════════════════════════════════════════════╝
+
+PROBLEM: Cannot access from public IP (AWS Security Group blocking)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ RECOMMENDED: Option 2 - SSH Tunnel (Works Now!)
+
+On YOUR computer, open terminal and run:
+
+    ssh -L 8889:localhost:8889 ubuntu@54.248.208.140
+
+Keep this terminal open, then in your browser:
+
+    http://localhost:8889/InstallCertificate.html
+
+✓ Works immediately (no AWS changes)
+✓ Secure (encrypted tunnel)
+✓ No firewall changes needed
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Alternative 1: Download File (Simplest!)
+
+On YOUR computer:
+
+    scp ubuntu@54.248.208.140:/opt/steve/prototype/views/InstallCertificate.html ~/Desktop/
+
+Then double-click the file to open in browser!
+
+✓ Works offline
+✓ No server needed
+✓ Easy to share with team
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Alternative 2: AWS Security Group (Permanent Access)
+
+1. Go to: https://console.aws.amazon.com/ec2/
+2. Click: Instances → Select your instance
+3. Click: Security tab → Click security group link
+4. Click: Edit inbound rules
+5. Click: Add rule
+6. Configure:
+   - Type: Custom TCP
+   - Port: 8889
+   - Source: My IP (recommended) or 0.0.0.0/0 (public)
+7. Click: Save rules
+
+Then access: http://54.248.208.140:8889/InstallCertificate.html
+
+✓ Permanent access
+✓ Can share link with anyone
+✗ Requires AWS console access
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Alternative 3: Use SteVe's Port 8080
+
+If port 8080 is already open, try:
+
+    http://54.248.208.140:8080/steve/prototype/InstallCertificate.html
+
+✓ Uses existing open port
+✗ Depends on SteVe configuration
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CURRENT STATUS:
+
+✅ Prototype server running
+✅ Listening on 0.0.0.0:8889
+✅ Local firewall opened
+✅ File accessible from server
+⚠️  AWS Security Group needs configuration (for direct access)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+RECOMMENDED NEXT STEP:
+
+Use SSH Tunnel (Option 2) - works immediately with no changes!
+
+    ssh -L 8889:localhost:8889 ubuntu@54.248.208.140
+    # Then open: http://localhost:8889/InstallCertificate.html
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+For help: /opt/steve/prototype/AWS-SECURITY-GROUP-SETUP.md
+
+╚══════════════════════════════════════════════════════════════════╝
+

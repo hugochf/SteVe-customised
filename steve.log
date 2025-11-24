@@ -1,0 +1,78 @@
+05:38:02,217 |-INFO in ch.qos.logback.classic.LoggerContext[default] - This is logback-classic version 1.5.18
+05:38:02,238 |-INFO in ch.qos.logback.classic.util.ContextInitializer@30ee2816 - Here is a list of configurators discovered as a service, by rank: 
+05:38:02,238 |-INFO in ch.qos.logback.classic.util.ContextInitializer@30ee2816 -   org.springframework.boot.logging.logback.RootLogLevelConfigurator
+05:38:02,238 |-INFO in ch.qos.logback.classic.util.ContextInitializer@30ee2816 - They will be invoked in order until ExecutionStatus.DO_NOT_INVOKE_NEXT_IF_ANY is returned.
+05:38:02,238 |-INFO in ch.qos.logback.classic.util.ContextInitializer@30ee2816 - Constructed configurator of type class org.springframework.boot.logging.logback.RootLogLevelConfigurator
+05:38:02,321 |-INFO in ch.qos.logback.classic.util.ContextInitializer@30ee2816 - org.springframework.boot.logging.logback.RootLogLevelConfigurator.configure() call lasted 4 milliseconds. ExecutionStatus=INVOKE_NEXT_IF_ANY
+05:38:02,321 |-INFO in ch.qos.logback.classic.util.ContextInitializer@30ee2816 - Trying to configure with ch.qos.logback.classic.joran.SerializedModelConfigurator
+05:38:02,327 |-INFO in ch.qos.logback.classic.util.ContextInitializer@30ee2816 - Constructed configurator of type class ch.qos.logback.classic.joran.SerializedModelConfigurator
+05:38:02,349 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.scmo]
+05:38:02,354 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback.scmo]
+05:38:02,354 |-INFO in ch.qos.logback.classic.util.ContextInitializer@30ee2816 - ch.qos.logback.classic.joran.SerializedModelConfigurator.configure() call lasted 27 milliseconds. ExecutionStatus=INVOKE_NEXT_IF_ANY
+05:38:02,354 |-INFO in ch.qos.logback.classic.util.ContextInitializer@30ee2816 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+05:38:02,355 |-INFO in ch.qos.logback.classic.util.ContextInitializer@30ee2816 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+05:38:02,362 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+05:38:02,392 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/opt/steve/target/steve.jar!/logback.xml]
+05:38:02,435 |-INFO in ConfigurationWatchList(mainURL=jar:file:/opt/steve/target/steve.jar!/logback.xml, fileWatchList={}, urlWatchList=[}) - URL [jar:file:/opt/steve/target/steve.jar!/logback.xml] is not of type file
+05:38:03,084 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [CONSOLE] not referenced. Skipping further processing.
+05:38:03,086 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [FILE]
+05:38:03,086 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.rolling.RollingFileAppender]
+05:38:03,123 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@1725dc0f - value "/home/ubuntu/logs/steve.log" substituted for "${LOG_DIR}/steve.log"
+05:38:03,138 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@1725dc0f - value "/home/ubuntu/logs/steve-%d{yyyy-MM-dd}.log.gz" substituted for "${LOG_DIR}/steve-%d{yyyy-MM-dd}.log.gz"
+05:38:03,180 |-INFO in c.q.l.core.rolling.TimeBasedRollingPolicy@957465255 - setting totalSizeCap to 3 GB
+05:38:03,183 |-INFO in c.q.l.core.rolling.TimeBasedRollingPolicy@957465255 - Will use gz compression
+05:38:03,335 |-INFO in c.q.l.core.rolling.TimeBasedRollingPolicy@957465255 - Will use the pattern /home/ubuntu/logs/steve-%d{yyyy-MM-dd}.log for the active file
+05:38:03,530 |-INFO in c.q.l.core.rolling.DefaultTimeBasedFileNamingAndTriggeringPolicy - The date pattern is 'yyyy-MM-dd' from file name pattern '/home/ubuntu/logs/steve-%d{yyyy-MM-dd}.log.gz'.
+05:38:03,530 |-INFO in c.q.l.core.rolling.DefaultTimeBasedFileNamingAndTriggeringPolicy - Roll-over at midnight.
+05:38:03,574 |-INFO in c.q.l.core.rolling.DefaultTimeBasedFileNamingAndTriggeringPolicy - Setting initial period to 2025-11-20T05:38:02.068Z
+05:38:03,577 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+05:38:03,581 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@1725dc0f - value "[%-5level] %d %c \(%thread\) - %msg%n" substituted for "${LOG_PATTERN}"
+05:38:03,737 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[FILE] - Active log file name: /home/ubuntu/logs/steve.log
+05:38:03,738 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[FILE] - File property is set to [/home/ubuntu/logs/steve.log]
+05:38:03,739 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+05:38:03,742 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [FILE] to Logger[ROOT]
+05:38:03,744 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.jooq.Constants] to WARN
+05:38:03,746 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.apache.jasper] to WARN
+05:38:03,747 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.apache.tomcat.util] to WARN
+05:38:03,747 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [jndi] to WARN
+05:38:03,747 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@4ac3c60d - End of configuration.
+05:38:03,749 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@4facf68f - Registering current configuration as safe fallback point
+05:38:03,749 |-INFO in ch.qos.logback.classic.util.ContextInitializer@30ee2816 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 1394 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+Log file: /home/ubuntu/logs/steve.log
+Application failed to start
+java.io.IOException: Failed to bind to /0.0.0.0:8080
+	at org.eclipse.jetty.server.ServerConnector.openAcceptChannel(ServerConnector.java:349)
+	at org.eclipse.jetty.server.ServerConnector.open(ServerConnector.java:313)
+	at org.eclipse.jetty.server.Server.lambda$doStart$0(Server.java:580)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:179)
+	at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at org.eclipse.jetty.server.Server.doStart(Server.java:576)
+	at org.eclipse.jetty.util.component.AbstractLifeCycle.start(AbstractLifeCycle.java:93)
+	at de.rwth.idsg.steve.JettyServer.start(JettyServer.java:160)
+	at de.rwth.idsg.steve.Application.start(Application.java:74)
+	at de.rwth.idsg.steve.Application.main(Application.java:59)
+	Suppressed: java.io.IOException: Failed to bind to /0.0.0.0:8443
+		... 18 more
+	Caused by: java.net.BindException: Address already in use
+		at java.base/sun.nio.ch.Net.bind0(Native Method)
+		at java.base/sun.nio.ch.Net.bind(Net.java:565)
+		at java.base/sun.nio.ch.ServerSocketChannelImpl.netBind(ServerSocketChannelImpl.java:344)
+		at java.base/sun.nio.ch.ServerSocketChannelImpl.bind(ServerSocketChannelImpl.java:301)
+		at org.eclipse.jetty.server.ServerConnector.openAcceptChannel(ServerConnector.java:344)
+		... 17 more
+Caused by: java.net.BindException: Address already in use
+	at java.base/sun.nio.ch.Net.bind0(Native Method)
+	at java.base/sun.nio.ch.Net.bind(Net.java:565)
+	at java.base/sun.nio.ch.ServerSocketChannelImpl.netBind(ServerSocketChannelImpl.java:344)
+	at java.base/sun.nio.ch.ServerSocketChannelImpl.bind(ServerSocketChannelImpl.java:301)
+	at org.eclipse.jetty.server.ServerConnector.openAcceptChannel(ServerConnector.java:344)
+	... 17 more

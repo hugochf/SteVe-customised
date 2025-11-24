@@ -1,0 +1,42 @@
+╔══════════════════════════════════════════════════════════════════╗
+║                    ⚠️  CORRECT IP ADDRESS                         ║
+╚══════════════════════════════════════════════════════════════════╝
+
+WRONG IP (Don't use): 54.248.208.140
+CORRECT IP:           54.199.167.120
+
+════════════════════════════════════════════════════════════════════
+
+🌐 CORRECT URL TO ACCESS PROTOTYPE:
+
+   http://54.199.167.120:8889/InstallCertificate.html
+
+════════════════════════════════════════════════════════════════════
+
+🔧 AWS SECURITY GROUP - USE CORRECT IP!
+
+1. Go to AWS Console → EC2
+2. Find instance with IP: 54.199.167.120
+3. Security tab → Edit inbound rules
+4. Add rule:
+   - Type: Custom TCP
+   - Port: 8889
+   - Source: 0.0.0.0/0 (or your IP)
+5. Save rules
+6. Wait 30 seconds
+
+Then try: http://54.199.167.120:8889/InstallCertificate.html
+
+════════════════════════════════════════════════════════════════════
+
+✅ CONFIRMED WORKING ALTERNATIVES:
+
+1. SSH Tunnel (Works NOW!)
+   ssh -L 8889:localhost:8889 ubuntu@54.199.167.120
+   Then: http://localhost:8889/InstallCertificate.html
+
+2. Download File (Simplest!)
+   scp ubuntu@54.199.167.120:/opt/steve/prototype/views/InstallCertificate.html .
+   Then double-click to open
+
+════════════════════════════════════════════════════════════════════

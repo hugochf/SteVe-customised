@@ -1,0 +1,564 @@
+[[1;34mINFO[m] Scanning for projects...
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m-------------------------< [0;36mde.rwth.idsg:steve[0;1m >-------------------------[m
+[[1;34mINFO[m] [1mBuilding SteVe 3.8.0[m
+[[1;34mINFO[m] [1m--------------------------------[ jar ]---------------------------------[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-clean-plugin:2.5:clean[m [1m(default-clean)[m @ [36msteve[0;1m ---[m
+[[1;34mINFO[m] Deleting /opt/steve/target
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-enforcer-plugin:3.6.1:enforce[m [1m(enforce-java)[m @ [36msteve[0;1m ---[m
+[[1;34mINFO[m] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[[1;34mINFO[m] Rule 1: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mgit-commit-id-maven-plugin:9.0.2:revision[m [1m(default)[m @ [36msteve[0;1m ---[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mproperties-maven-plugin:1.2.1:read-project-properties[m [1m(default)[m @ [36msteve[0;1m ---[m
+[[1;34mINFO[m] Loading 25 properties from File: /opt/steve/src/main/resources/config/prod/main.properties
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mflyway-maven-plugin:11.12.0:migrate[m [1m(default)[m @ [36msteve[0;1m ---[m
+[[1;34mINFO[m] Database: jdbc:mysql://localhost:3306/stevedb?useSSL=true&serverTimezone=UTC (MySQL 5.5)
+[[1;34mINFO[m] Successfully validated 42 migrations (execution time 00:00.476s)
+[[1;34mINFO[m] Current version of schema `stevedb`: 3.8.1
+[[1;33mWARNING[m] outOfOrder mode is active. Migration of schema `stevedb` may not be reproducible.
+[[1;34mINFO[m] Schema `stevedb` is up to date. No migration necessary.
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mjooq-codegen-maven:3.19.18:generate[m [1m(default)[m @ [36msteve[0;1m ---[m
+[[1;34mINFO[m] 
+                                      
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@  @@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@        @@  @  @  @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@  @@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  Thank you for using jOOQ 3.19.18 (Build date: 2025-01-15T11:37:37Z)
+                                      
+[[1;34mINFO[m] 
+
+jOOQ tip of the day: You don't *have to* map SQL results to POJOs if you're consuming XML or JSON in the end. Generate the XML or JSON directly in SQL, instead! https://blog.jooq.org/stop-mapping-stuff-in-your-middleware-use-sqls-xml-or-json-operators-instead/
+
+[[1;34mINFO[m] No <inputCatalog/> was provided. Generating ALL available catalogs instead.
+[[1;34mINFO[m] License parameters       
+[[1;34mINFO[m] ----------------------------------------------------------
+[[1;34mINFO[m]   Thank you for using jOOQ and jOOQ's code generator
+[[1;34mINFO[m]                          
+[[1;34mINFO[m] Database parameters      
+[[1;34mINFO[m] ----------------------------------------------------------
+[[1;34mINFO[m]   dialect                : MYSQL
+[[1;34mINFO[m]   URL                    : jdbc:mysql://localhost:3306/stevedb?useSSL=true&serverTimezone=UTC
+[[1;34mINFO[m]   target dir             : /opt/steve/target/generated-sources
+[[1;34mINFO[m]   target package         : jooq.steve.db
+[[1;34mINFO[m]   includes               : [.*]
+[[1;34mINFO[m]   excludes               : []
+[[1;34mINFO[m]   includeExcludeColumns  : false
+[[1;34mINFO[m] ----------------------------------------------------------
+[[1;34mINFO[m]                          
+[[1;34mINFO[m] JavaGenerator parameters 
+[[1;34mINFO[m] ----------------------------------------------------------
+[[1;34mINFO[m] annotations              
+[[1;34mINFO[m]   generated              : false
+[[1;34mINFO[m]   JPA                    : false
+[[1;34mINFO[m]   JPA version            : 
+[[1;34mINFO[m]   validation             : false
+[[1;34mINFO[m]   spring                 : false
+[[1;34mINFO[m] comments                 
+[[1;34mINFO[m]   comments               : true
+[[1;34mINFO[m]   on attributes          : true
+[[1;34mINFO[m]   on catalogs            : true
+[[1;34mINFO[m]   on columns             : true
+[[1;34mINFO[m]   on embeddables         : true
+[[1;34mINFO[m]   on keys                : true
+[[1;34mINFO[m]   on links               : true
+[[1;34mINFO[m]   on packages            : true
+[[1;34mINFO[m]   on parameters          : true
+[[1;34mINFO[m]   on queues              : true
+[[1;34mINFO[m]   on routines            : true
+[[1;34mINFO[m]   on schemas             : true
+[[1;34mINFO[m]   on sequences           : true
+[[1;34mINFO[m]   on tables              : true
+[[1;34mINFO[m]   on udts                : true
+[[1;34mINFO[m] sources                  
+[[1;34mINFO[m]   sources                : true
+[[1;34mINFO[m]   sources on views       : true
+[[1;34mINFO[m] global references        
+[[1;34mINFO[m]   global references      : true
+[[1;34mINFO[m]   catalogs               : true
+[[1;34mINFO[m]   domains                : true
+[[1;34mINFO[m]   indexes                : true
+[[1;34mINFO[m]   keys                   : true
+[[1;34mINFO[m]   links                  : true
+[[1;34mINFO[m]   queues                 : true
+[[1;34mINFO[m]   routines               : true
+[[1;34mINFO[m]   schemas                : true
+[[1;34mINFO[m]   sequences              : true
+[[1;34mINFO[m]   tables                 : true
+[[1;34mINFO[m]   udts                   : true
+[[1;34mINFO[m] object types             
+[[1;34mINFO[m]   daos                   : false
+[[1;34mINFO[m]   indexes                : true
+[[1;34mINFO[m]   instance fields        : true
+[[1;34mINFO[m]   interfaces             : false
+[[1;34mINFO[m]   interfaces (immutable) : false
+[[1;34mINFO[m]   javadoc                : true
+[[1;34mINFO[m]   keys                   : true
+[[1;34mINFO[m]   links                  : true
+[[1;34mINFO[m]   pojos                  : false
+[[1;34mINFO[m]   pojos (immutable)      : false
+[[1;34mINFO[m]   queues                 : true
+[[1;34mINFO[m]   records                : true
+[[1;34mINFO[m]   routines               : true
+[[1;34mINFO[m]   sequences              : true
+[[1;34mINFO[m]   sequenceFlags          : true
+[[1;34mINFO[m]   table-valued functions : true
+[[1;34mINFO[m]   tables                 : true
+[[1;34mINFO[m]   udts                   : true
+[[1;34mINFO[m]   relations              : true
+[[1;34mINFO[m] other                    
+[[1;34mINFO[m]   deprecated code        : true
+[[1;34mINFO[m] ----------------------------------------------------------
+[[1;34mINFO[m]                          
+[[1;34mINFO[m] Generation remarks       
+[[1;34mINFO[m] ----------------------------------------------------------
+[[1;34mINFO[m]                          
+[[1;34mINFO[m] ----------------------------------------------------------
+[[1;34mINFO[m] Generating catalogs      : Total: 1
+[[1;33mWARNING[m] Version mismatch         : Database version is older than what dialect MYSQL supports: 5.5.5-10.11.13-MariaDB-0ubuntu0.24.04.1. Consider https://www.jooq.org/download/support-matrix to see what jOOQ version and edition supports which RDBMS versions.
+[[1;34mINFO[m] ARRAYs fetched           : 0 (0 included, 0 excluded)
+[[1;34mINFO[m] Domains fetched          : 0 (0 included, 0 excluded)
+[[1;34mINFO[m] Tables fetched           : 22 (22 included, 0 excluded)
+[[1;34mINFO[m] Embeddables fetched      : 0 (0 included, 0 excluded)
+[[1;33mWARNING[m] Ambiguous type name      : The database object stevedb.transaction_stop_event_actor generates a class jooq.steve.db.enums.TransactionStopEventActor (class org.jooq.meta.DefaultEnumDefinition) which conflicts with the previously generated class jooq.steve.db.enums.TransactionStopEventActor (class org.jooq.meta.DefaultEnumDefinition). Use a custom generator strategy to disambiguate the types. More information here:
+ - https://www.jooq.org/doc/latest/manual/code-generation/codegen-generatorstrategy/
+ - https://www.jooq.org/doc/latest/manual/code-generation/codegen-matcherstrategy/
+[[1;34mINFO[m] Enums fetched            : 3 (2 included, 1 excluded)
+[[1;34mINFO[m] No schema version is applied for catalog . Regenerating.
+[[1;34mINFO[m]                          
+[[1;34mINFO[m] Generating catalog       : DefaultCatalog.java
+[[1;34mINFO[m] ==========================================================
+[[1;34mINFO[m] Comments fetched         : 0 (0 included, 0 excluded)
+[[1;34mINFO[m] Generating schemata      : Total: 1
+[[1;34mINFO[m] No schema version is applied for schema stevedb. Regenerating.
+[[1;34mINFO[m] Generating schema        : Stevedb.java
+[[1;34mINFO[m] ----------------------------------------------------------
+[[1;34mINFO[m] Sequences fetched        : 0 (0 included, 0 excluded)
+[[1;34mINFO[m] UDTs fetched             : 0 (0 included, 0 excluded)
+[[1;34mINFO[m] Routines fetched         : 0 (0 included, 0 excluded)
+[[1;34mINFO[m] Generating tables        
+[[1;34mINFO[m] Generating table         : Address.java [input=address, pk=KEY_address_PRIMARY]
+[[1;34mINFO[m] Indexes fetched          : 20 (20 included, 0 excluded)
+[[1;34mINFO[m] Generating table         : ChargeBox.java [input=charge_box, pk=KEY_charge_box_PRIMARY]
+[[1;34mINFO[m] Forcing type             : stevedb.charge_box.fw_update_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.charge_box.fw_update_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.charge_box.diagnostics_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.charge_box.diagnostics_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.charge_box.last_heartbeat_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.charge_box.last_heartbeat_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.charge_box.insert_connector_status_after_transaction_msg to <priority>0</priority><name>BOOLEAN</name><autoConverter>true</autoConverter><includeTypes>(?i:(TINY|SMALL|MEDIUM|BIG)?INT(UNSIGNED)?\(1\))</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.charge_box.insert_connector_status_after_transaction_msg to <priority>0</priority><name>BOOLEAN</name><autoConverter>true</autoConverter><includeTypes>(?i:(TINY|SMALL|MEDIUM|BIG)?INT(UNSIGNED)?\(1\))</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Generating table         : ChargingProfile.java [input=charging_profile, pk=KEY_charging_profile_PRIMARY]
+[[1;34mINFO[m] Forcing type             : stevedb.charging_profile.valid_from to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.charging_profile.valid_from to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.charging_profile.valid_to to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.charging_profile.valid_to to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.charging_profile.start_schedule to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.charging_profile.start_schedule to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Generating table         : ChargingSchedulePeriod.java [input=charging_schedule_period]
+[[1;34mINFO[m] Generating table         : Connector.java [input=connector, pk=KEY_connector_PRIMARY]
+[[1;34mINFO[m] Generating table         : ConnectorChargingProfile.java [input=connector_charging_profile]
+[[1;34mINFO[m] Generating table         : ConnectorMeterValue.java [input=connector_meter_value]
+[[1;34mINFO[m] Forcing type             : stevedb.connector_meter_value.value_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.connector_meter_value.value_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Generating table         : ConnectorStatus.java [input=connector_status]
+[[1;34mINFO[m] Forcing type             : stevedb.connector_status.status_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.connector_status.status_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Generating table         : InstalledCertificate.java [input=installed_certificate, pk=KEY_installed_certificate_PRIMARY]
+[[1;34mINFO[m] Forcing type             : stevedb.installed_certificate.installed_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.installed_certificate.installed_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Generating table         : OcppTag.java [input=ocpp_tag, pk=KEY_ocpp_tag_PRIMARY]
+[[1;34mINFO[m] Forcing type             : stevedb.ocpp_tag.expiry_date to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.ocpp_tag.expiry_date to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;33mWARNING[m] Ambiguous key name       : The one-to-many key stevedb.FK_ocpp_tag_parent_id_tag generates an inbound key method name ocppTag on table stevedb.ocpp_tag which conflicts with the previously generated key method name for key stevedb.FK_ocpp_tag_parent_id_tag. Use a custom generator strategy to disambiguate the method names for ForeignKeyDefinition, InverseForeignKeyDefinition, and/or ManyToManyKeyDefinition, or simply turn off the feature. More information here:
+ - https://www.jooq.org/doc/latest/manual/code-generation/codegen-generatorstrategy/
+ - https://www.jooq.org/doc/latest/manual/code-generation/codegen-matcherstrategy/
+ - https://www.jooq.org/doc/latest/manual/code-generation/codegen-advanced/codegen-config-generate/codegen-implicit-join-paths/
+[[1;34mINFO[m] Generating table         : OcppTagActivity.java [input=ocpp_tag_activity]
+[[1;34mINFO[m] Forcing type             : stevedb.ocpp_tag_activity.expiry_date to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.ocpp_tag_activity.expiry_date to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.ocpp_tag_activity.in_transaction to <priority>0</priority><name>BOOLEAN</name><autoConverter>true</autoConverter><includeTypes>(?i:(TINY|SMALL|MEDIUM|BIG)?INT(UNSIGNED)?\(1\))</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.ocpp_tag_activity.in_transaction to <priority>0</priority><name>BOOLEAN</name><autoConverter>true</autoConverter><includeTypes>(?i:(TINY|SMALL|MEDIUM|BIG)?INT(UNSIGNED)?\(1\))</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.ocpp_tag_activity.blocked to <priority>0</priority><name>BOOLEAN</name><autoConverter>true</autoConverter><includeTypes>(?i:(TINY|SMALL|MEDIUM|BIG)?INT(UNSIGNED)?\(1\))</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.ocpp_tag_activity.blocked to <priority>0</priority><name>BOOLEAN</name><autoConverter>true</autoConverter><includeTypes>(?i:(TINY|SMALL|MEDIUM|BIG)?INT(UNSIGNED)?\(1\))</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Sources fetched          : 3 (3 included, 0 excluded)
+[[1;34mINFO[m] Generating table         : Reservation.java [input=reservation, pk=KEY_reservation_PRIMARY]
+[[1;34mINFO[m] Forcing type             : stevedb.reservation.start_datetime to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.reservation.start_datetime to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.reservation.expiry_datetime to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.reservation.expiry_datetime to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Generating table         : SchemaVersion.java [input=schema_version, pk=KEY_schema_version_PRIMARY]
+[[1;34mINFO[m] Forcing type             : stevedb.schema_version.installed_on to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.schema_version.installed_on to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.schema_version.success to <priority>0</priority><name>BOOLEAN</name><autoConverter>true</autoConverter><includeTypes>(?i:(TINY|SMALL|MEDIUM|BIG)?INT(UNSIGNED)?\(1\))</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.schema_version.success to <priority>0</priority><name>BOOLEAN</name><autoConverter>true</autoConverter><includeTypes>(?i:(TINY|SMALL|MEDIUM|BIG)?INT(UNSIGNED)?\(1\))</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Generating table         : Settings.java [input=settings, pk=KEY_settings_PRIMARY]
+[[1;34mINFO[m] Forcing type             : stevedb.settings.mail_enabled to <priority>0</priority><name>BOOLEAN</name><autoConverter>true</autoConverter><includeTypes>(?i:(TINY|SMALL|MEDIUM|BIG)?INT(UNSIGNED)?\(1\))</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.settings.mail_enabled to <priority>0</priority><name>BOOLEAN</name><autoConverter>true</autoConverter><includeTypes>(?i:(TINY|SMALL|MEDIUM|BIG)?INT(UNSIGNED)?\(1\))</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Generating table         : Transaction.java [input=transaction]
+[[1;34mINFO[m] Forcing type             : stevedb.transaction.start_event_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.transaction.start_event_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.transaction.start_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.transaction.start_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.transaction.stop_event_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.transaction.stop_event_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.transaction.stop_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.transaction.stop_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Generating table         : TransactionStart.java [input=transaction_start, pk=KEY_transaction_start_PRIMARY]
+[[1;34mINFO[m] Forcing type             : stevedb.transaction_start.event_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.transaction_start.event_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.transaction_start.start_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.transaction_start.start_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Generating table         : TransactionStop.java [input=transaction_stop, pk=KEY_transaction_stop_PRIMARY]
+[[1;34mINFO[m] Forcing type             : stevedb.transaction_stop.event_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.transaction_stop.event_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.transaction_stop.stop_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.transaction_stop.stop_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Generating table         : TransactionStopFailed.java [input=transaction_stop_failed]
+[[1;34mINFO[m] Forcing type             : stevedb.transaction_stop_failed.event_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.transaction_stop_failed.event_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.transaction_stop_failed.stop_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.transaction_stop_failed.stop_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Generating table         : User.java [input=user, pk=KEY_user_PRIMARY]
+[[1;34mINFO[m] Forcing type             : stevedb.user.birth_day to <priority>0</priority><userType>org.joda.time.LocalDate</userType><converter>de.rwth.idsg.steve.utils.DateConverter</converter><includeExpression>.*\.BIRTH_DAY</includeExpression><includeTypes>.*(DATE).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.user.birth_day to <priority>0</priority><userType>org.joda.time.LocalDate</userType><converter>de.rwth.idsg.steve.utils.DateConverter</converter><includeExpression>.*\.BIRTH_DAY</includeExpression><includeTypes>.*(DATE).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Generating table         : UserOcppTag.java [input=user_ocpp_tag, pk=KEY_user_ocpp_tag_PRIMARY]
+[[1;34mINFO[m] Generating table         : VCertificateHistory.java [input=v_certificate_history]
+[[1;34mINFO[m] Forcing type             : stevedb.v_certificate_history.installed_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.v_certificate_history.installed_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Generating table         : WebUser.java [input=web_user, pk=KEY_web_user_PRIMARY]
+[[1;34mINFO[m] Forcing type             : stevedb.web_user.enabled to <priority>0</priority><name>BOOLEAN</name><autoConverter>true</autoConverter><includeTypes>(?i:(TINY|SMALL|MEDIUM|BIG)?INT(UNSIGNED)?\(1\))</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.web_user.enabled to <priority>0</priority><name>BOOLEAN</name><autoConverter>true</autoConverter><includeTypes>(?i:(TINY|SMALL|MEDIUM|BIG)?INT(UNSIGNED)?\(1\))</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.web_user.authorities to <priority>0</priority><name>JSON</name><autoConverter>true</autoConverter><includeExpression>.*\.WEB_USER\.(AUTHORITIES)</includeExpression><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.web_user.authorities to <priority>0</priority><name>JSON</name><autoConverter>true</autoConverter><includeExpression>.*\.WEB_USER\.(AUTHORITIES)</includeExpression><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Tables generated         : Total: 12.04s
+[[1;34mINFO[m] Generating table records 
+[[1;34mINFO[m] Generating record        : AddressRecord.java
+[[1;34mINFO[m] Generating record        : ChargeBoxRecord.java
+[[1;34mINFO[m] Forcing type             : stevedb.charge_box.fw_update_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.charge_box.diagnostics_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.charge_box.last_heartbeat_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.charge_box.insert_connector_status_after_transaction_msg to <priority>0</priority><name>BOOLEAN</name><autoConverter>true</autoConverter><includeTypes>(?i:(TINY|SMALL|MEDIUM|BIG)?INT(UNSIGNED)?\(1\))</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.charge_box.fw_update_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.charge_box.diagnostics_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.charge_box.last_heartbeat_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.charge_box.insert_connector_status_after_transaction_msg to <priority>0</priority><name>BOOLEAN</name><autoConverter>true</autoConverter><includeTypes>(?i:(TINY|SMALL|MEDIUM|BIG)?INT(UNSIGNED)?\(1\))</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Generating record        : ChargingProfileRecord.java
+[[1;34mINFO[m] Forcing type             : stevedb.charging_profile.valid_from to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.charging_profile.valid_to to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.charging_profile.start_schedule to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.charging_profile.valid_from to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.charging_profile.valid_to to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.charging_profile.start_schedule to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Generating record        : ChargingSchedulePeriodRecord.java
+[[1;34mINFO[m] Generating record        : ConnectorRecord.java
+[[1;34mINFO[m] Generating record        : ConnectorChargingProfileRecord.java
+[[1;34mINFO[m] Generating record        : ConnectorMeterValueRecord.java
+[[1;34mINFO[m] Forcing type             : stevedb.connector_meter_value.value_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.connector_meter_value.value_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Generating record        : ConnectorStatusRecord.java
+[[1;34mINFO[m] Forcing type             : stevedb.connector_status.status_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.connector_status.status_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Generating record        : InstalledCertificateRecord.java
+[[1;34mINFO[m] Forcing type             : stevedb.installed_certificate.installed_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.installed_certificate.installed_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Generating record        : OcppTagRecord.java
+[[1;34mINFO[m] Forcing type             : stevedb.ocpp_tag.expiry_date to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.ocpp_tag.expiry_date to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Generating record        : OcppTagActivityRecord.java
+[[1;34mINFO[m] Forcing type             : stevedb.ocpp_tag_activity.expiry_date to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.ocpp_tag_activity.in_transaction to <priority>0</priority><name>BOOLEAN</name><autoConverter>true</autoConverter><includeTypes>(?i:(TINY|SMALL|MEDIUM|BIG)?INT(UNSIGNED)?\(1\))</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.ocpp_tag_activity.blocked to <priority>0</priority><name>BOOLEAN</name><autoConverter>true</autoConverter><includeTypes>(?i:(TINY|SMALL|MEDIUM|BIG)?INT(UNSIGNED)?\(1\))</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.ocpp_tag_activity.expiry_date to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.ocpp_tag_activity.in_transaction to <priority>0</priority><name>BOOLEAN</name><autoConverter>true</autoConverter><includeTypes>(?i:(TINY|SMALL|MEDIUM|BIG)?INT(UNSIGNED)?\(1\))</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.ocpp_tag_activity.blocked to <priority>0</priority><name>BOOLEAN</name><autoConverter>true</autoConverter><includeTypes>(?i:(TINY|SMALL|MEDIUM|BIG)?INT(UNSIGNED)?\(1\))</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Generating record        : ReservationRecord.java
+[[1;34mINFO[m] Forcing type             : stevedb.reservation.start_datetime to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.reservation.expiry_datetime to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.reservation.start_datetime to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.reservation.expiry_datetime to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Generating record        : SchemaVersionRecord.java
+[[1;34mINFO[m] Forcing type             : stevedb.schema_version.installed_on to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.schema_version.success to <priority>0</priority><name>BOOLEAN</name><autoConverter>true</autoConverter><includeTypes>(?i:(TINY|SMALL|MEDIUM|BIG)?INT(UNSIGNED)?\(1\))</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.schema_version.installed_on to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.schema_version.success to <priority>0</priority><name>BOOLEAN</name><autoConverter>true</autoConverter><includeTypes>(?i:(TINY|SMALL|MEDIUM|BIG)?INT(UNSIGNED)?\(1\))</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Generating record        : SettingsRecord.java
+[[1;34mINFO[m] Forcing type             : stevedb.settings.mail_enabled to <priority>0</priority><name>BOOLEAN</name><autoConverter>true</autoConverter><includeTypes>(?i:(TINY|SMALL|MEDIUM|BIG)?INT(UNSIGNED)?\(1\))</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.settings.mail_enabled to <priority>0</priority><name>BOOLEAN</name><autoConverter>true</autoConverter><includeTypes>(?i:(TINY|SMALL|MEDIUM|BIG)?INT(UNSIGNED)?\(1\))</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Generating record        : TransactionRecord.java
+[[1;34mINFO[m] Forcing type             : stevedb.transaction.start_event_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.transaction.start_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.transaction.stop_event_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.transaction.stop_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.transaction.start_event_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.transaction.start_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.transaction.stop_event_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.transaction.stop_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Generating record        : TransactionStartRecord.java
+[[1;34mINFO[m] Forcing type             : stevedb.transaction_start.event_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.transaction_start.start_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.transaction_start.event_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.transaction_start.start_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Generating record        : TransactionStopRecord.java
+[[1;34mINFO[m] Forcing type             : stevedb.transaction_stop.event_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.transaction_stop.stop_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.transaction_stop.event_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.transaction_stop.stop_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Generating record        : TransactionStopFailedRecord.java
+[[1;34mINFO[m] Forcing type             : stevedb.transaction_stop_failed.event_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.transaction_stop_failed.stop_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.transaction_stop_failed.event_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.transaction_stop_failed.stop_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Generating record        : UserRecord.java
+[[1;34mINFO[m] Forcing type             : stevedb.user.birth_day to <priority>0</priority><userType>org.joda.time.LocalDate</userType><converter>de.rwth.idsg.steve.utils.DateConverter</converter><includeExpression>.*\.BIRTH_DAY</includeExpression><includeTypes>.*(DATE).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.user.birth_day to <priority>0</priority><userType>org.joda.time.LocalDate</userType><converter>de.rwth.idsg.steve.utils.DateConverter</converter><includeExpression>.*\.BIRTH_DAY</includeExpression><includeTypes>.*(DATE).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Generating record        : UserOcppTagRecord.java
+[[1;34mINFO[m] Generating record        : VCertificateHistoryRecord.java
+[[1;34mINFO[m] Forcing type             : stevedb.v_certificate_history.installed_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.v_certificate_history.installed_timestamp to <priority>0</priority><userType>org.joda.time.DateTime</userType><converter>de.rwth.idsg.steve.utils.DateTimeConverter</converter><includeExpression>.*</includeExpression><includeTypes>.*(TIMESTAMP|DATETIME).*</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Generating record        : WebUserRecord.java
+[[1;34mINFO[m] Forcing type             : stevedb.web_user.enabled to <priority>0</priority><name>BOOLEAN</name><autoConverter>true</autoConverter><includeTypes>(?i:(TINY|SMALL|MEDIUM|BIG)?INT(UNSIGNED)?\(1\))</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.web_user.authorities to <priority>0</priority><name>JSON</name><autoConverter>true</autoConverter><includeExpression>.*\.WEB_USER\.(AUTHORITIES)</includeExpression><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.web_user.enabled to <priority>0</priority><name>BOOLEAN</name><autoConverter>true</autoConverter><includeTypes>(?i:(TINY|SMALL|MEDIUM|BIG)?INT(UNSIGNED)?\(1\))</includeTypes><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Forcing type             : stevedb.web_user.authorities to <priority>0</priority><name>JSON</name><autoConverter>true</autoConverter><includeExpression>.*\.WEB_USER\.(AUTHORITIES)</includeExpression><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] Table records generated  : Total: 13.741s, +1.7s
+[[1;34mINFO[m] Generating table references
+[[1;34mINFO[m] Table refs generated     : Total: 13.78s, +39.208ms
+[[1;34mINFO[m] Generating Keys          
+[[1;34mINFO[m] Keys generated           : Total: 13.959s, +178.731ms
+[[1;34mINFO[m] Generating Indexes       
+[[1;34mINFO[m] Indexes generated        : Total: 14.011s, +52.513ms
+[[1;34mINFO[m] Generating ENUMs         
+[[1;34mINFO[m] Generating ENUM          : TransactionStopEventActor.java
+[[1;34mINFO[m] Generating ENUM          : TransactionStopFailedEventActor.java
+[[1;34mINFO[m] Enums generated          : Total: 14.033s, +21.85ms
+[[1;34mINFO[m] Generation finished: stevedb: Total: 14.04s, +7.252ms
+[[1;34mINFO[m]                          
+[[1;34mINFO[m] Affected files: 51       
+[[1;34mINFO[m] Modified files: 51       
+[[1;34mINFO[m] Removing excess files    
+[[1;33mWARNING[m] Unused forced types      : There are unused forced types, which have not been used by this generation run.
+This can be because of misconfigurations, such as, for example:
+- case sensitive regular expressions
+- regular expressions depending on whitespace (Pattern.COMMENTS is turned on!)
+- missing or inadequate object qualification
+- the object to which the configuration was applied in the past has been dropped
+Try turning on DEBUG logging (-X in Maven, --debug in Gradle, and <logging/> in jOOQ) to get additional info about the schema
+[[1;33mWARNING[m] Unused forced type       : <priority>0</priority><name>BOOLEAN</name><autoConverter>true</autoConverter><includeExpression>.*\.OCPP_TAG_ACTIVITY\.(IN_TRANSACTION|BLOCKED)</includeExpression><nullability>ALL</nullability><objectType>ALL</objectType>
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-resources-plugin:2.6:resources[m [1m(default-resources)[m @ [36msteve[0;1m ---[m
+[[1;34mINFO[m] Using 'UTF-8' encoding to copy filtered resources.
+[[1;34mINFO[m] Copying 3 resources
+[[1;34mINFO[m] Copying 29 resources
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-compiler-plugin:3.14.0:compile[m [1m(default-compile)[m @ [36msteve[0;1m ---[m
+[[1;34mINFO[m] Recompiling the module because of [1mchanged source code[m.
+[[1;34mINFO[m] Compiling 338 source files with javac [debug target 21] to target/classes
+[[1;33mWARNING[m] /opt/steve/src/main/java/de/rwth/idsg/steve/SteveAppContext.java:[92,20] org.eclipse.jetty.server.handler.gzip.GzipHandler in org.eclipse.jetty.server.handler.gzip has been deprecated and marked for removal
+[[1;34mINFO[m] /opt/steve/src/main/java/de/rwth/idsg/steve/ocpp/ws/custom/CustomStringModule.java: Some input files use or override a deprecated API.
+[[1;34mINFO[m] /opt/steve/src/main/java/de/rwth/idsg/steve/ocpp/ws/custom/CustomStringModule.java: Recompile with -Xlint:deprecation for details.
+[[1;34mINFO[m] /opt/steve/src/main/java/de/rwth/idsg/steve/ocpp/task/ResetTask.java: Some input files use unchecked or unsafe operations.
+[[1;34mINFO[m] /opt/steve/src/main/java/de/rwth/idsg/steve/ocpp/task/ResetTask.java: Recompile with -Xlint:unchecked for details.
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mjetty-ee10-jspc-maven-plugin:12.1.1:jspc[m [1m(jspc)[m @ [36msteve[0;1m ---[m
+[[1;34mINFO[m] Compiling WEB-INF/views/ocppJsonStatus.jsp,WEB-INF/views/tasks.jsp,WEB-INF/views/settings.jsp,WEB-INF/views/00-cp-single.jsp,WEB-INF/views/00-footer.jsp,WEB-INF/views/taskResult.jsp,WEB-INF/views/op16/ChangeAvailability.jsp,WEB-INF/views/op16/GetLocalListVersion.jsp,WEB-INF/views/op16/UnlockConnector.jsp,WEB-INF/views/op16/ChangeConfiguration.jsp,WEB-INF/views/op16/GetDiagnostics.jsp,WEB-INF/views/op16/GetConfiguration.jsp,WEB-INF/views/op16/RemoteStopTransaction.jsp,WEB-INF/views/op16/ReserveNow.jsp,WEB-INF/views/op16/SetChargingProfile.jsp,WEB-INF/views/op16/00-left-menu.jsp,WEB-INF/views/op16/ClearChargingProfile.jsp,WEB-INF/views/op16/UpdateFirmware.jsp,WEB-INF/views/op16/CancelReservation.jsp,WEB-INF/views/op16/TriggerMessage.jsp,WEB-INF/views/op16/SendLocalList.jsp,WEB-INF/views/op16/ClearCache.jsp,WEB-INF/views/op16/DataTransfer.jsp,WEB-INF/views/op16/GetCompositeSchedule.jsp,WEB-INF/views/op16/RemoteStartTransaction.jsp,WEB-INF/views/op16/GetCompositeScheduleResponse.jsp,WEB-INF/views/op16/Reset.jsp,WEB-INF/views/op16/security/InstallCertificate.jsp,WEB-INF/views/connectorStatus.jsp,WEB-INF/views/00-error.jsp,WEB-INF/views/00-op-bind-errors.jsp,WEB-INF/views/data-man/users.jsp,WEB-INF/views/data-man/chargepointDetails.jsp,WEB-INF/views/data-man/transactions.jsp,WEB-INF/views/data-man/transactionDetails.jsp,WEB-INF/views/data-man/00-address.jsp,WEB-INF/views/data-man/chargingProfiles.jsp,WEB-INF/views/data-man/00-charging-profile.jsp,WEB-INF/views/data-man/00-cp-misc.jsp,WEB-INF/views/data-man/ocppTagAdd.jsp,WEB-INF/views/data-man/00-user-profile.jsp,WEB-INF/views/data-man/chargepoints.jsp,WEB-INF/views/data-man/00-user-ocpp.jsp,WEB-INF/views/data-man/chargingProfileAdd.jsp,WEB-INF/views/data-man/ocppTagDetails.jsp,WEB-INF/views/data-man/userAdd.jsp,WEB-INF/views/data-man/chargingProfileAssignments.jsp,WEB-INF/views/data-man/chargepointAdd.jsp,WEB-INF/views/data-man/00-ocppTag.jsp,WEB-INF/views/data-man/chargingProfileDetails.jsp,WEB-INF/views/data-man/userDetails.jsp,WEB-INF/views/data-man/ocppTags.jsp,WEB-INF/views/data-man/reservations.jsp,WEB-INF/views/GetConfigurationResponse.jsp,WEB-INF/views/about.jsp,WEB-INF/views/00-context.jsp,WEB-INF/views/00-cp-multiple.jsp,WEB-INF/views/signin.jsp,WEB-INF/views/op15/ChangeAvailability.jsp,WEB-INF/views/op15/GetLocalListVersion.jsp,WEB-INF/views/op15/UnlockConnector.jsp,WEB-INF/views/op15/ChangeConfiguration.jsp,WEB-INF/views/op15/GetDiagnostics.jsp,WEB-INF/views/op15/GetConfiguration.jsp,WEB-INF/views/op15/RemoteStopTransaction.jsp,WEB-INF/views/op15/ReserveNow.jsp,WEB-INF/views/op15/UpdateFirmware.jsp,WEB-INF/views/op15/CancelReservation.jsp,WEB-INF/views/op15/SendLocalList.jsp,WEB-INF/views/op15/ClearCache.jsp,WEB-INF/views/op15/DataTransfer.jsp,WEB-INF/views/op15/RemoteStartTransaction.jsp,WEB-INF/views/op15/Reset.jsp,WEB-INF/views/op-forms/ReserveNowForm.jsp,WEB-INF/views/op-forms/GetLocalListForm.jsp,WEB-INF/views/op-forms/UnlockConnectorForm.jsp,WEB-INF/views/op-forms/ResetForm.jsp,WEB-INF/views/op-forms/InstallCertificateForm.jsp,WEB-INF/views/op-forms/ChangeAvailabilityForm.jsp,WEB-INF/views/op-forms/UpdateFirmwareForm.jsp,WEB-INF/views/op-forms/TriggerMessageForm.jsp,WEB-INF/views/op-forms/GetCompositeScheduleForm.jsp,WEB-INF/views/op-forms/DataTransferForm.jsp,WEB-INF/views/op-forms/ClearChargingProfileForm.jsp,WEB-INF/views/op-forms/RemoteStopTransactionForm.jsp,WEB-INF/views/op-forms/SendLocalListForm.jsp,WEB-INF/views/op-forms/SetChargingProfileForm.jsp,WEB-INF/views/op-forms/ClearCacheForm.jsp,WEB-INF/views/op-forms/ChangeConfigurationForm.jsp,WEB-INF/views/op-forms/GetDiagnosticsForm.jsp,WEB-INF/views/op-forms/RemoteStartTransactionForm.jsp,WEB-INF/views/op-forms/GetConfigurationForm.jsp,WEB-INF/views/op-forms/CancelReservationForm.jsp,WEB-INF/views/00-header.jsp,WEB-INF/views/op12/ChangeAvailability.jsp,WEB-INF/views/op12/UnlockConnector.jsp,WEB-INF/views/op12/ChangeConfiguration.jsp,WEB-INF/views/op12/GetDiagnostics.jsp,WEB-INF/views/op12/RemoteStopTransaction.jsp,WEB-INF/views/op12/UpdateFirmware.jsp,WEB-INF/views/op12/ClearCache.jsp,WEB-INF/views/op12/RemoteStartTransaction.jsp,WEB-INF/views/op12/Reset.jsp,WEB-INF/views/home.jsp from includes=**\/*.jsp, **\/*.jspx excludes=**\/.svn\/**
+[[1;33mWARNING[m] The XML schema [XMLSchema.dtd] could not be found. This is very likely to break XML validation if XML validation is enabled.
+[[1;33mWARNING[m] The XML schema [datatypes.dtd] could not be found. This is very likely to break XML validation if XML validation is enabled.
+[[1;33mWARNING[m] The XML schema [xml.xsd] could not be found. This is very likely to break XML validation if XML validation is enabled.
+[[1;34mINFO[m] At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+[[1;34mINFO[m] Generation completed with [0] errors in [41555] milliseconds
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-resources-plugin:2.6:testResources[m [1m(default-testResources)[m @ [36msteve[0;1m ---[m
+[[1;34mINFO[m] Using 'UTF-8' encoding to copy filtered resources.
+[[1;34mINFO[m] skip non existing resourceDirectory /opt/steve/src/test/resources
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-compiler-plugin:3.14.0:testCompile[m [1m(default-testCompile)[m @ [36msteve[0;1m ---[m
+[[1;34mINFO[m] Recompiling the module because of [1mchanged dependency[m.
+[[1;34mINFO[m] Compiling 27 source files with javac [debug target 21] to target/test-classes
+[[1;33mWARNING[m] /opt/steve/src/test/java/de/rwth/idsg/steve/utils/OcppJsonChargePoint.java:[152,44] ClientUpgradeRequest() in org.eclipse.jetty.websocket.client.ClientUpgradeRequest has been deprecated and marked for removal
+[[1;33mWARNING[m] /opt/steve/src/test/java/de/rwth/idsg/steve/utils/OcppJsonChargePoint.java:[159,45] connect(java.lang.Object,java.net.URI,org.eclipse.jetty.websocket.client.ClientUpgradeRequest) in org.eclipse.jetty.websocket.client.WebSocketClient has been deprecated and marked for removal
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-surefire-plugin:3.5.4:test[m [1m(default-test)[m @ [36msteve[0;1m ---[m
+[[1;34mINFO[m] Tests are skipped.
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-dependency-plugin:3.8.1:copy-dependencies[m [1m(copy-dependencies)[m @ [36msteve[0;1m ---[m
+[[1;34mINFO[m] org.springdoc:springdoc-openapi-starter-webmvc-ui:jar:2.8.13 already exists in destination.
+[[1;34mINFO[m] org.springdoc:springdoc-openapi-starter-webmvc-api:jar:2.8.13 already exists in destination.
+[[1;34mINFO[m] org.springdoc:springdoc-openapi-starter-common:jar:2.8.13 already exists in destination.
+[[1;34mINFO[m] org.springframework.boot:spring-boot-autoconfigure:jar:3.5.5 already exists in destination.
+[[1;34mINFO[m] org.springframework.boot:spring-boot:jar:3.5.5 already exists in destination.
+[[1;34mINFO[m] org.springframework.boot:spring-boot-starter-validation:jar:3.5.5 already exists in destination.
+[[1;34mINFO[m] org.springframework.boot:spring-boot-starter:jar:3.5.5 already exists in destination.
+[[1;34mINFO[m] org.springframework.boot:spring-boot-starter-logging:jar:3.5.5 already exists in destination.
+[[1;34mINFO[m] org.apache.logging.log4j:log4j-to-slf4j:jar:2.24.3 already exists in destination.
+[[1;34mINFO[m] org.apache.logging.log4j:log4j-api:jar:2.24.3 already exists in destination.
+[[1;34mINFO[m] org.slf4j:jul-to-slf4j:jar:2.0.17 already exists in destination.
+[[1;34mINFO[m] org.apache.tomcat.embed:tomcat-embed-el:jar:10.1.44 already exists in destination.
+[[1;34mINFO[m] io.swagger.core.v3:swagger-core-jakarta:jar:2.2.36 already exists in destination.
+[[1;34mINFO[m] org.apache.commons:commons-lang3:jar:3.18.0 already exists in destination.
+[[1;34mINFO[m] io.swagger.core.v3:swagger-annotations-jakarta:jar:2.2.36 already exists in destination.
+[[1;34mINFO[m] io.swagger.core.v3:swagger-models-jakarta:jar:2.2.36 already exists in destination.
+[[1;34mINFO[m] org.yaml:snakeyaml:jar:2.3 already exists in destination.
+[[1;34mINFO[m] com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:jar:2.19.2 already exists in destination.
+[[1;34mINFO[m] com.fasterxml.jackson.datatype:jackson-datatype-jsr310:jar:2.19.2 already exists in destination.
+[[1;34mINFO[m] org.webjars:swagger-ui:jar:5.28.1 already exists in destination.
+[[1;34mINFO[m] org.webjars:webjars-locator-lite:jar:1.1.0 already exists in destination.
+[[1;34mINFO[m] org.jspecify:jspecify:jar:1.0.0 already exists in destination.
+[[1;34mINFO[m] com.github.goekay:CompositeJKS:jar:2.0 already exists in destination.
+[[1;34mINFO[m] com.github.steve-community:ocpp-jaxb:jar:0.0.9 already exists in destination.
+[[1;34mINFO[m] jakarta.validation:jakarta.validation-api:jar:3.1.0 already exists in destination.
+[[1;34mINFO[m] jakarta.xml.soap:jakarta.xml.soap-api:jar:3.0.2 already exists in destination.
+[[1;34mINFO[m] jakarta.jws:jakarta.jws-api:jar:3.0.0 already exists in destination.
+[[1;34mINFO[m] jakarta.xml.bind:jakarta.xml.bind-api:jar:3.0.1 already exists in destination.
+[[1;34mINFO[m] jakarta.xml.ws:jakarta.xml.ws-api:jar:3.0.1 already exists in destination.
+[[1;34mINFO[m] com.sun.mail:jakarta.mail:jar:2.0.2 already exists in destination.
+[[1;34mINFO[m] com.sun.activation:jakarta.activation:jar:2.0.1 already exists in destination.
+[[1;34mINFO[m] org.jetbrains:annotations:jar:26.0.2-1 already exists in destination.
+[[1;34mINFO[m] joda-time:joda-time:jar:2.14.0 already exists in destination.
+[[1;34mINFO[m] org.hibernate.validator:hibernate-validator:jar:8.0.2.Final already exists in destination.
+[[1;34mINFO[m] org.jboss.logging:jboss-logging:jar:3.4.3.Final already exists in destination.
+[[1;34mINFO[m] com.fasterxml:classmate:jar:1.5.1 already exists in destination.
+[[1;34mINFO[m] com.google.guava:guava:jar:33.4.0-jre already exists in destination.
+[[1;34mINFO[m] com.google.guava:failureaccess:jar:1.0.2 already exists in destination.
+[[1;34mINFO[m] com.google.guava:listenablefuture:jar:9999.0-empty-to-avoid-conflict-with-guava already exists in destination.
+[[1;34mINFO[m] com.google.code.findbugs:jsr305:jar:3.0.2 already exists in destination.
+[[1;34mINFO[m] org.checkerframework:checker-qual:jar:3.43.0 already exists in destination.
+[[1;34mINFO[m] com.google.errorprone:error_prone_annotations:jar:2.36.0 already exists in destination.
+[[1;34mINFO[m] com.google.j2objc:j2objc-annotations:jar:3.0.0 already exists in destination.
+[[1;34mINFO[m] com.fasterxml.jackson.core:jackson-databind:jar:2.19.2 already exists in destination.
+[[1;34mINFO[m] com.fasterxml.jackson.core:jackson-core:jar:2.19.2 already exists in destination.
+[[1;34mINFO[m] com.fasterxml.jackson.module:jackson-module-jakarta-xmlbind-annotations:jar:2.19.2 already exists in destination.
+[[1;34mINFO[m] jakarta.activation:jakarta.activation-api:jar:2.1.0 already exists in destination.
+[[1;34mINFO[m] com.fasterxml.jackson.core:jackson-annotations:jar:2.19.2 already exists in destination.
+[[1;34mINFO[m] com.fasterxml.jackson.datatype:jackson-datatype-joda:jar:2.19.2 already exists in destination.
+[[1;34mINFO[m] org.apache.httpcomponents.client5:httpclient5:jar:5.5 already exists in destination.
+[[1;34mINFO[m] org.apache.httpcomponents.core5:httpcore5:jar:5.3.4 already exists in destination.
+[[1;34mINFO[m] org.apache.httpcomponents.core5:httpcore5-h2:jar:5.3.4 already exists in destination.
+[[1;34mINFO[m] jakarta.websocket:jakarta.websocket-api:jar:2.2.0 already exists in destination.
+[[1;34mINFO[m] jakarta.websocket:jakarta.websocket-client-api:jar:2.2.0 already exists in destination.
+[[1;34mINFO[m] jakarta.servlet:jakarta.servlet-api:jar:6.1.0 already exists in destination.
+[[1;34mINFO[m] jakarta.servlet.jsp.jstl:jakarta.servlet.jsp.jstl-api:jar:3.0.2 already exists in destination.
+[[1;34mINFO[m] jakarta.el:jakarta.el-api:jar:5.0.0 already exists in destination.
+[[1;34mINFO[m] org.glassfish.web:jakarta.servlet.jsp.jstl:jar:3.0.1 already exists in destination.
+[[1;34mINFO[m] org.springframework:spring-webmvc:jar:6.2.0 already exists in destination.
+[[1;34mINFO[m] org.springframework:spring-aop:jar:6.2.0 already exists in destination.
+[[1;34mINFO[m] org.springframework:spring-beans:jar:6.2.0 already exists in destination.
+[[1;34mINFO[m] org.springframework:spring-context:jar:6.2.0 already exists in destination.
+[[1;34mINFO[m] io.micrometer:micrometer-observation:jar:1.14.0 already exists in destination.
+[[1;34mINFO[m] io.micrometer:micrometer-commons:jar:1.14.0 already exists in destination.
+[[1;34mINFO[m] org.springframework:spring-core:jar:6.2.0 already exists in destination.
+[[1;34mINFO[m] org.springframework:spring-expression:jar:6.2.0 already exists in destination.
+[[1;34mINFO[m] org.springframework:spring-web:jar:6.2.0 already exists in destination.
+[[1;34mINFO[m] org.springframework:spring-websocket:jar:6.2.0 already exists in destination.
+[[1;34mINFO[m] org.springframework.security:spring-security-web:jar:6.5.3 already exists in destination.
+[[1;34mINFO[m] org.springframework.security:spring-security-core:jar:6.5.3 already exists in destination.
+[[1;34mINFO[m] org.springframework.security:spring-security-crypto:jar:6.5.3 already exists in destination.
+[[1;34mINFO[m] org.springframework.security:spring-security-config:jar:6.5.3 already exists in destination.
+[[1;34mINFO[m] ch.qos.logback:logback-classic:jar:1.5.18 already exists in destination.
+[[1;34mINFO[m] ch.qos.logback:logback-core:jar:1.5.18 already exists in destination.
+[[1;34mINFO[m] org.slf4j:slf4j-api:jar:2.0.17 already exists in destination.
+[[1;34mINFO[m] org.slf4j:jcl-over-slf4j:jar:2.0.17 already exists in destination.
+[[1;34mINFO[m] org.apache.cxf:cxf-rt-frontend-jaxws:jar:4.1.3 already exists in destination.
+[[1;34mINFO[m] xml-resolver:xml-resolver:jar:1.2 already exists in destination.
+[[1;34mINFO[m] org.ow2.asm:asm:jar:9.8 already exists in destination.
+[[1;34mINFO[m] org.apache.cxf:cxf-core:jar:4.1.3 already exists in destination.
+[[1;34mINFO[m] org.glassfish.jaxb:jaxb-runtime:jar:4.0.5 already exists in destination.
+[[1;34mINFO[m] org.glassfish.jaxb:jaxb-core:jar:4.0.5 already exists in destination.
+[[1;34mINFO[m] org.glassfish.jaxb:txw2:jar:4.0.5 already exists in destination.
+[[1;34mINFO[m] com.sun.istack:istack-commons-runtime:jar:4.1.2 already exists in destination.
+[[1;34mINFO[m] com.fasterxml.woodstox:woodstox-core:jar:7.1.1 already exists in destination.
+[[1;34mINFO[m] org.codehaus.woodstox:stax2-api:jar:4.2.2 already exists in destination.
+[[1;34mINFO[m] org.apache.ws.xmlschema:xmlschema-core:jar:2.3.1 already exists in destination.
+[[1;34mINFO[m] org.apache.cxf:cxf-rt-bindings-soap:jar:4.1.3 already exists in destination.
+[[1;34mINFO[m] org.apache.cxf:cxf-rt-wsdl:jar:4.1.3 already exists in destination.
+[[1;34mINFO[m] wsdl4j:wsdl4j:jar:1.6.3 already exists in destination.
+[[1;34mINFO[m] org.apache.cxf:cxf-rt-databinding-jaxb:jar:4.1.3 already exists in destination.
+[[1;34mINFO[m] org.apache.cxf:cxf-rt-bindings-xml:jar:4.1.3 already exists in destination.
+[[1;34mINFO[m] org.apache.cxf:cxf-rt-frontend-simple:jar:4.1.3 already exists in destination.
+[[1;34mINFO[m] org.eclipse.angus:angus-mail:jar:2.0.3 already exists in destination.
+[[1;34mINFO[m] jakarta.mail:jakarta.mail-api:jar:2.1.3 already exists in destination.
+[[1;34mINFO[m] org.apache.cxf:cxf-rt-ws-addr:jar:4.1.3 already exists in destination.
+[[1;34mINFO[m] org.apache.cxf:cxf-rt-ws-policy:jar:4.1.3 already exists in destination.
+[[1;34mINFO[m] org.apache.neethi:neethi:jar:3.2.1 already exists in destination.
+[[1;34mINFO[m] org.eclipse.angus:angus-activation:jar:2.0.2 already exists in destination.
+[[1;34mINFO[m] org.apache.cxf:cxf-rt-transports-http:jar:4.1.3 already exists in destination.
+[[1;34mINFO[m] org.apache.cxf:cxf-rt-transports-http-hc:jar:4.1.3 already exists in destination.
+[[1;34mINFO[m] org.apache.httpcomponents:httpcore-nio:jar:4.4.16 already exists in destination.
+[[1;34mINFO[m] org.apache.httpcomponents:httpcore:jar:4.4.16 already exists in destination.
+[[1;34mINFO[m] org.apache.httpcomponents:httpasyncclient:jar:4.1.5 already exists in destination.
+[[1;34mINFO[m] org.apache.httpcomponents:httpclient:jar:4.5.13 already exists in destination.
+[[1;34mINFO[m] commons-codec:commons-codec:jar:1.11 already exists in destination.
+[[1;34mINFO[m] org.apache.cxf:cxf-rt-features-logging:jar:4.1.3 already exists in destination.
+[[1;34mINFO[m] org.eclipse.jetty:jetty-server:jar:12.1.1 already exists in destination.
+[[1;34mINFO[m] org.eclipse.jetty:jetty-http:jar:12.1.1 already exists in destination.
+[[1;34mINFO[m] org.eclipse.jetty:jetty-io:jar:12.1.1 already exists in destination.
+[[1;34mINFO[m] org.eclipse.jetty.ee10:jetty-ee10-webapp:jar:12.1.1 already exists in destination.
+[[1;34mINFO[m] org.eclipse.jetty:jetty-session:jar:12.1.1 already exists in destination.
+[[1;34mINFO[m] org.eclipse.jetty:jetty-xml:jar:12.1.1 already exists in destination.
+[[1;34mINFO[m] org.eclipse.jetty.ee:jetty-ee-webapp:jar:12.1.1 already exists in destination.
+[[1;34mINFO[m] org.eclipse.jetty.ee10:jetty-ee10-servlet:jar:12.1.1 already exists in destination.
+[[1;34mINFO[m] org.eclipse.jetty:jetty-security:jar:12.1.1 already exists in destination.
+[[1;34mINFO[m] org.eclipse.jetty.ee10:jetty-ee10-annotations:jar:12.1.1 already exists in destination.
+[[1;34mINFO[m] jakarta.annotation:jakarta.annotation-api:jar:2.1.1 already exists in destination.
+[[1;34mINFO[m] org.eclipse.jetty:jetty-annotations:jar:12.1.1 already exists in destination.
+[[1;34mINFO[m] org.eclipse.jetty.ee10:jetty-ee10-plus:jar:12.1.1 already exists in destination.
+[[1;34mINFO[m] jakarta.enterprise:jakarta.enterprise.cdi-api:jar:4.0.1 already exists in destination.
+[[1;34mINFO[m] jakarta.enterprise:jakarta.enterprise.lang-model:jar:4.0.1 already exists in destination.
+[[1;34mINFO[m] jakarta.inject:jakarta.inject-api:jar:2.0.1 already exists in destination.
+[[1;34mINFO[m] jakarta.interceptor:jakarta.interceptor-api:jar:2.1.0 already exists in destination.
+[[1;34mINFO[m] jakarta.transaction:jakarta.transaction-api:jar:2.0.1 already exists in destination.
+[[1;34mINFO[m] org.eclipse.jetty:jetty-jndi:jar:12.1.1 already exists in destination.
+[[1;34mINFO[m] org.eclipse.jetty:jetty-plus:jar:12.1.1 already exists in destination.
+[[1;34mINFO[m] org.ow2.asm:asm-commons:jar:9.8 already exists in destination.
+[[1;34mINFO[m] org.ow2.asm:asm-tree:jar:9.8 already exists in destination.
+[[1;34mINFO[m] org.eclipse.jetty.ee10:jetty-ee10-apache-jsp:jar:12.1.1 already exists in destination.
+[[1;34mINFO[m] org.eclipse.jetty:jetty-util:jar:12.1.1 already exists in destination.
+[[1;34mINFO[m] org.mortbay.jasper:mortbay-apache-jsp:jar:10.1.44.1 already exists in destination.
+[[1;34mINFO[m] jakarta.servlet.jsp:jakarta.servlet.jsp-api:jar:3.1.1 already exists in destination.
+[[1;34mINFO[m] org.eclipse.jdt:ecj:jar:3.33.0 already exists in destination.
+[[1;34mINFO[m] org.mortbay.jasper:mortbay-apache-el:jar:10.1.44.1 already exists in destination.
+[[1;34mINFO[m] org.eclipse.jetty:jetty-rewrite:jar:12.1.1 already exists in destination.
+[[1;34mINFO[m] org.eclipse.jetty.ee10.websocket:jetty-ee10-websocket-jetty-server:jar:12.1.1 already exists in destination.
+[[1;34mINFO[m] org.eclipse.jetty.ee10.websocket:jetty-ee10-websocket-servlet:jar:12.1.1 already exists in destination.
+[[1;34mINFO[m] org.eclipse.jetty.websocket:jetty-websocket-core-server:jar:12.1.1 already exists in destination.
+[[1;34mINFO[m] org.eclipse.jetty.websocket:jetty-websocket-jetty-api:jar:12.1.1 already exists in destination.
+[[1;34mINFO[m] org.eclipse.jetty.websocket:jetty-websocket-jetty-common:jar:12.1.1 already exists in destination.
+[[1;34mINFO[m] org.eclipse.jetty.websocket:jetty-websocket-core-common:jar:12.1.1 already exists in destination.
+[[1;34mINFO[m] org.eclipse.jetty.websocket:jetty-websocket-jetty-server:jar:12.1.1 already exists in destination.
+[[1;34mINFO[m] com.mysql:mysql-connector-j:jar:9.4.0 already exists in destination.
+[[1;34mINFO[m] com.google.protobuf:protobuf-java:jar:4.31.1 already exists in destination.
+[[1;34mINFO[m] com.zaxxer:HikariCP:jar:7.0.2 already exists in destination.
+[[1;34mINFO[m] org.jooq:jooq:jar:3.19.18 already exists in destination.
+[[1;34mINFO[m] io.r2dbc:r2dbc-spi:jar:1.0.0.RELEASE already exists in destination.
+[[1;34mINFO[m] org.reactivestreams:reactive-streams:jar:1.0.3 already exists in destination.
+[[1;34mINFO[m] com.github.zafarkhaja:java-semver:jar:0.10.2 already exists in destination.
+[[1;34mINFO[m] com.neovisionaries:nv-i18n:jar:1.29 already exists in destination.
+[[1;34mINFO[m] org.owasp.encoder:encoder-jakarta-jsp:jar:1.3.1 already exists in destination.
+[[1;34mINFO[m] org.owasp.encoder:encoder:jar:1.3.1 already exists in destination.
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-jar-plugin:3.4.2:jar[m [1m(default-jar)[m @ [36msteve[0;1m ---[m
+[[1;34mINFO[m] Building jar: /opt/steve/target/steve.jar
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;34mINFO[m] [1;32mBUILD SUCCESS[m
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;34mINFO[m] Total time:  04:13 min
+[[1;34mINFO[m] Finished at: 2025-11-21T02:48:28Z
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m

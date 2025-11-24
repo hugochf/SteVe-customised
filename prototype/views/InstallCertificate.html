@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Install Certificate - SteVe OCPP 1.6 Security Prototype</title>
+    <style>
+        /* SteVe-inspired styling */
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Verdana, sans-serif;
+            font-size: 12px;
+            background: #e0e6e9;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .header {
+            background: #fff;
+            padding: 15px 20px;
+            border-bottom: 2px solid #ccc;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 20px;
+            color: #333;
+        }
+        
+        .header .subtitle {
+            font-size: 11px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .container {
+            display: flex;
+            max-width: 1400px;
+            margin: 20px auto;
+            gap: 20px;
+        }
+        
+        .sidebar {
+            width: 200px;
+            background: #fff;
+            padding: 10px;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .sidebar h3 {
+            font-size: 13px;
+            margin: 10px 0;
+            padding: 5px;
+            background: #f5f5f5;
+            border-left: 3px solid #2196F3;
+        }
+        
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .sidebar li {
+            padding: 8px 10px;
+            margin: 2px 0;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+        
+        .sidebar li:hover {
+            background: #e3f2fd;
+        }
+        
+        .sidebar li.active {
+            background: #2196F3;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .sidebar hr {
+            border: none;
+            border-top: 1px solid #ddd;
+            margin: 10px 0;
+        }
+        
+        .main-content {
+            flex: 1;
+            background: #fff;
+            padding: 20px;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #5c5c5c;
+            padding: 10px 0;
+            margin: 20px 0 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .form-group {
+            margin: 15px 0;
+            display: flex;
+            gap: 20px;
+        }
+        
+        .form-label {
+            width: 200px;
+            text-align: right;
+            padding: 8px 10px 8px 0;
+            font-weight: 500;
+        }
+        
+        .form-input {
+            flex: 1;
+        }
+        
+        .form-input select, .form-input textarea {
+            width: 100%;
+            padding: 6px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            font-family: inherit;
+            font-size: inherit;
+        }
+        
+        .form-input textarea {
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            resize: vertical;
+        }
+        
+        .file-upload {
+            padding: 10px;
+            border: 2px dashed #ccc;
+            border-radius: 4px;
+            text-align: center;
+            background: #f9f9f9;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .file-upload:hover {
+            border-color: #2196F3;
+            background: #e3f2fd;
+        }
+        
+        .file-upload input[type="file"] {
+            display: none;
+        }
+        
+        .file-upload-label {
+            cursor: pointer;
+            display: inline-block;
+            padding: 8px 20px;
+            background: #2196F3;
+            color: white;
+            border-radius: 4px;
+        }
+        
+        .file-upload-label:hover {
+            background: #1976D2;
+        }
+        
+        .help-text {
+            font-size: 11px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .char-count {
+            font-size: 11px;
+            margin-top: 5px;
+            font-weight: bold;
+        }
+        
+        .validation-status {
+            margin-top: 5px;
+            padding: 8px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        
+        .validation-status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .validation-status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .validation-status.warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        
+        .info-box {
+            background: #f0f8ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        
+        .info-box strong {
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .info-box ul {
+            margin: 5px 0 5px 20px;
+            padding: 0;
+        }
+        
+        .info-box li {
+            margin: 5px 0;
+        }
+        
+        .button-group {
+            margin-top: 20px;
+            padding: 20px 0;
+            border-top: 1px solid #e0e0e0;
+            text-align: right;
+        }
+        
+        .btn {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 4px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .btn-primary:hover:not(:disabled) {
+            background: #45a049;
+        }
+        
+        .btn-primary:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .results-container {
+            margin-top: 30px;
+            display: none;
+        }
+        
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        .results-table th {
+            background: #f5f5f5;
+            padding: 10px;
+            text-align: left;
+            border-bottom: 2px solid #ddd;
+            font-weight: bold;
+        }
+        
+        .results-table td {
+            padding: 10px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .results-table tr:hover {
+            background: #f9f9f9;
+        }
+        
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 3px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        
+        .status-success {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .divider {
+            text-align: center;
+            margin: 20px 0;
+            position: relative;
+        }
+        
+        .divider::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 50%;
+            height: 1px;
+            background: #ddd;
+        }
+        
+        .divider span {
+            background: white;
+            padding: 0 15px;
+            position: relative;
+            font-weight: bold;
+            color: #666;
+        }
+        
+        .prototype-badge {
+            display: inline-block;
+            background: #ff9800;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+            }
+            
+            .form-group {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .form-label {
+                width: 100%;
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>
+            🔒 SteVe - OCPP Central System Management
+            <span class="prototype-badge">PROTOTYPE</span>
+        </h1>
+        <div class="subtitle">
+            Install Certificate - OCPP 1.6 Security Whitepaper (Use Case M05)
+        </div>
+    </div>
+    
+    <div class="container">
+        <!-- Sidebar Menu -->
+        <div class="sidebar">
+            <h3>OCPP 1.2 Operations</h3>
+            <ul>
+                <li>Change Availability</li>
+                <li>Clear Cache</li>
+                <li>Reset</li>
+                <li>Update Firmware</li>
+            </ul>
+            
+            <hr>
+            
+            <h3>OCPP 1.5 Operations</h3>
+            <ul>
+                <li>Reserve Now</li>
+                <li>Get Configuration</li>
+                <li>Send Local List</li>
+            </ul>
+            
+            <hr>
+            
+            <h3>OCPP 1.6 Operations</h3>
+            <ul>
+                <li>Trigger Message</li>
+                <li>Set Charging Profile</li>
+            </ul>
+            
+            <hr>
+            
+            <h3>🔒 Security (1.6)</h3>
+            <ul>
+                <li class="active">Install Certificate</li>
+                <li>Get Installed Certs</li>
+                <li>Delete Certificate</li>
+                <li>Security Events</li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <h2 style="margin-top: 0;">Install Certificate on Charge Points</h2>
+            
+            <form id="installCertForm">
+                <!-- Charge Point Selection -->
+                <div class="section-title">📍 Select Charge Points</div>
+                
+                <div class="form-group">
+                    <div class="form-label">Charge Points:</div>
+                    <div class="form-input">
+                        <select id="chargePoints" multiple size="8">
+                            <option value="CP-SITE-001">CP-SITE-001 (WebSocket, Online)</option>
+                            <option value="CP-SITE-002">CP-SITE-002 (WebSocket, Online)</option>
+                            <option value="CP-SITE-003">CP-SITE-003 (SOAP, Online)</option>
+                            <option value="CP-SITE-004">CP-SITE-004 (WebSocket, Offline)</option>
+                            <option value="CP-SITE-005">CP-SITE-005 (SOAP, Online)</option>
+                            <option value="CP-SITE-006">CP-SITE-006 (WebSocket, Online)</option>
+                        </select>
+                        <div class="help-text">Hold Ctrl/Cmd to select multiple charge points</div>
+                    </div>
+                </div>
+                
+                <!-- Certificate Configuration -->
+                <div class="section-title">🔐 Certificate Configuration</div>
+                
+                <div class="form-group">
+                    <div class="form-label">Certificate Type:</div>
+                    <div class="form-input">
+                        <select id="certType">
+                            <option value="CentralSystemRootCertificate">Central System Root Certificate</option>
+                            <option value="ManufacturerRootCertificate">Manufacturer Root Certificate</option>
+                        </select>
+                        <div class="help-text">Select the type of root certificate to install</div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <div class="form-label">Upload Certificate:</div>
+                    <div class="form-input">
+                        <div class="file-upload" id="fileUploadArea">
+                            <input type="file" id="certFile" accept=".pem,.crt,.cer,.cert" />
+                            <label for="certFile" class="file-upload-label">
+                                📁 Choose Certificate File
+                            </label>
+                            <div style="margin-top: 10px;">
+                                <span id="fileName" class="help-text">No file selected</span>
+                            </div>
+                        </div>
+                        <div class="help-text">Supported formats: .pem, .crt, .cer (PEM encoded X.509, max 5500 chars)</div>
+                    </div>
+                </div>
+                
+                <div class="divider"><span>OR</span></div>
+                
+                <div class="form-group">
+                    <div class="form-label">Paste Certificate:</div>
+                    <div class="form-input">
+                        <textarea id="certContent" rows="15" 
+                                  placeholder="-----BEGIN CERTIFICATE-----&#10;MIIDrzCCApegAwIBAgIQCDvgVpBCRrGhdWrJWZHHSjAN...&#10;-----END CERTIFICATE-----"></textarea>
+                        <div class="char-count" id="charCount">0 / 5,500 characters</div>
+                        <div id="validationStatus"></div>
+                    </div>
+                </div>
+                
+                <!-- Information Box -->
+                <div class="info-box">
+                    <strong>ℹ️ Certificate Requirements:</strong>
+                    <ul>
+                        <li>Must be PEM encoded X.509 certificate</li>
+                        <li>Maximum 5,500 characters</li>
+                        <li>Root CA certificates only (not end-entity certificates)</li>
+                        <li>Must include BEGIN and END certificate markers</li>
+                    </ul>
+                </div>
+                
+                <!-- Submit Button -->
+                <div class="button-group">
+                    <button type="submit" class="btn btn-primary" id="submitBtn" disabled>
+                        Install Certificate
+                    </button>
+                </div>
+            </form>
+            
+            <!-- Results Section -->
+            <div class="results-container" id="resultsContainer">
+                <div class="section-title">📊 Installation Results</div>
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>Charge Point ID</th>
+                            <th>Status</th>
+                            <th>Response</th>
+                            <th>Timestamp</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsBody">
+                        <!-- Results will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Certificate validation and upload logic
+        const certFileInput = document.getElementById('certFile');
+        const certContentTextarea = document.getElementById('certContent');
+        const charCountSpan = document.getElementById('charCount');
+        const validationStatusDiv = document.getElementById('validationStatus');
+        const submitBtn = document.getElementById('submitBtn');
+        const fileNameSpan = document.getElementById('fileName');
+        const resultsContainer = document.getElementById('resultsContainer');
+        const resultsBody = document.getElementById('resultsBody');
+        
+        let currentCertificate = '';
+        
+        // File upload handler
+        certFileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            
+            // Check file size
+            if (file.size > 6000) {
+                showValidation('error', '❌ Certificate file is too large (max 5500 characters)');
+                fileNameSpan.textContent = 'File too large';
+                submitBtn.disabled = true;
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const content = event.target.result;
+                certContentTextarea.value = content;
+                currentCertificate = content;
+                fileNameSpan.textContent = '✅ ' + file.name;
+                updateCharCount();
+                validateCertificate();
+            };
+            reader.onerror = function() {
+                showValidation('error', '❌ Error reading file');
+                fileNameSpan.textContent = 'Error reading file';
+            };
+            reader.readAsText(file);
+        });
+        
+        // Textarea input handler
+        certContentTextarea.addEventListener('input', function() {
+            currentCertificate = this.value;
+            updateCharCount();
+            validateCertificate();
+        });
+        
+        // Update character count
+        function updateCharCount() {
+            const length = currentCertificate.length;
+            charCountSpan.textContent = length + ' / 5,500 characters';
+            
+            if (length > 5500) {
+                charCountSpan.style.color = 'red';
+            } else if (length > 5000) {
+                charCountSpan.style.color = 'orange';
+            } else {
+                charCountSpan.style.color = 'green';
+            }
+        }
+        
+        // Validate certificate
+        function validateCertificate() {
+            const cert = currentCertificate.trim();
+            
+            if (cert.length === 0) {
+                showValidation('', '');
+                submitBtn.disabled = true;
+                return false;
+            }
+            
+            // Check PEM format
+            if (!cert.includes('-----BEGIN CERTIFICATE-----')) {
+                showValidation('error', '❌ Missing "-----BEGIN CERTIFICATE-----" marker');
+                submitBtn.disabled = true;
+                return false;
+            }
+            
+            if (!cert.includes('-----END CERTIFICATE-----')) {
+                showValidation('error', '❌ Missing "-----END CERTIFICATE-----" marker');
+                submitBtn.disabled = true;
+                return false;
+            }
+            
+            // Check size
+            if (cert.length > 5500) {
+                showValidation('error', '❌ Certificate exceeds maximum length of 5500 characters');
+                submitBtn.disabled = true;
+                return false;
+            }
+            
+            // Basic base64 validation (between BEGIN and END)
+            const lines = cert.split('\n');
+            let inCert = false;
+            for (let line of lines) {
+                if (line.includes('BEGIN CERTIFICATE')) {
+                    inCert = true;
+                    continue;
+                }
+                if (line.includes('END CERTIFICATE')) {
+                    break;
+                }
+                if (inCert && line.trim().length > 0) {
+                    if (!/^[A-Za-z0-9+/=]+$/.test(line.trim())) {
+                        showValidation('error', '❌ Invalid base64 encoding in certificate');
+                        submitBtn.disabled = true;
+                        return false;
+                    }
+                }
+            }
+            
+            showValidation('success', '✅ Valid PEM certificate format');
+            submitBtn.disabled = false;
+            return true;
+        }
+        
+        // Show validation status
+        function showValidation(type, message) {
+            if (!message) {
+                validationStatusDiv.innerHTML = '';
+                validationStatusDiv.className = '';
+                return;
+            }
+            
+            validationStatusDiv.className = 'validation-status ' + type;
+            validationStatusDiv.textContent = message;
+        }
+        
+        // Form submission handler
+        document.getElementById('installCertForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get selected charge points
+            const chargePointsSelect = document.getElementById('chargePoints');
+            const selectedCPs = Array.from(chargePointsSelect.selectedOptions).map(opt => opt.value);
+            
+            if (selectedCPs.length === 0) {
+                alert('Please select at least one charge point');
+                return;
+            }
+            
+            if (!validateCertificate()) {
+                alert('Please provide a valid certificate');
+                return;
+            }
+            
+            // Simulate installation
+            simulateInstallation(selectedCPs);
+        });
+        
+        // Simulate certificate installation
+        function simulateInstallation(chargePoints) {
+            // Clear previous results
+            resultsBody.innerHTML = '';
+            resultsContainer.style.display = 'block';
+            
+            // Scroll to results
+            resultsContainer.scrollIntoView({ behavior: 'smooth' });
+            
+            // Simulate async installation for each charge point
+            chargePoints.forEach((cp, index) => {
+                setTimeout(() => {
+                    const row = document.createElement('tr');
+                    
+                    // Simulate success/failure (90% success rate)
+                    const isSuccess = Math.random() > 0.1;
+                    const status = isSuccess ? 'Accepted' : 'Rejected';
+                    const statusClass = isSuccess ? 'status-success' : 'status-error';
+                    const response = isSuccess ? 
+                        'Certificate installed successfully' : 
+                        'Failed: Storage full or invalid certificate type';
+                    
+                    row.innerHTML = `
+                        <td><strong>${cp}</strong></td>
+                        <td><span class="status-badge ${statusClass}">${status}</span></td>
+                        <td>${response}</td>
+                        <td>${new Date().toLocaleTimeString()}</td>
+                    `;
+                    
+                    resultsBody.appendChild(row);
+                }, index * 500); // Stagger results for demo effect
+            });
+        }
+        
+        // Initialize
+        updateCharCount();
+    </script>
+</body>
+</html>
+

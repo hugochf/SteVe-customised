@@ -1,0 +1,119 @@
+╔══════════════════════════════════════════════════════════════════╗
+║                  🚀 PROTOTYPE QUICK START                        ║
+║         InstallCertificate - OCPP 1.6 Security Feature          ║
+╚══════════════════════════════════════════════════════════════════╝
+
+📋 3-Step Setup (Takes 2 minutes):
+
+STEP 1: Open the prototype
+────────────────────────────
+cd /opt/steve/prototype/views
+firefox InstallCertificate.html
+
+    OR use any browser:
+    chrome InstallCertificate.html
+    
+    OR run with Python:
+    python3 -m http.server 8888
+    Then open: http://localhost:8888/InstallCertificate.html
+
+
+STEP 2: Test with a certificate
+────────────────────────────────
+Option A - Upload existing certificate:
+    1. Click "Choose Certificate File"
+    2. Navigate to: /opt/steve/certs/
+    3. Select: ca-root-cert.pem
+    
+Option B - Use test certificate:
+    1. Click "Choose Certificate File"
+    2. Select: /opt/steve/prototype/test-certificate.pem
+    
+Option C - Paste certificate:
+    1. Copy: cat /opt/steve/certs/ca-root-cert.pem
+    2. Paste into the textarea
+
+
+STEP 3: Run the demo
+────────────────────────────────
+    1. Select 2-3 charge points (Ctrl+Click)
+    2. Choose certificate type
+    3. See validation: ✅ Valid PEM certificate
+    4. Click "Install Certificate"
+    5. Watch results appear!
+
+
+📊 What You'll See:
+
+    ✅ Professional UI matching existing SteVe design
+    ✅ File upload with drag & drop
+    ✅ Real-time validation feedback
+    ✅ Live character counter
+    ✅ Simulated installation results
+    ✅ Per-charge-point status display
+
+
+🎬 For Stakeholder Demo:
+
+    Read: /opt/steve/prototype/docs/DEMO-SCRIPT.md
+    
+    10-minute presentation script included with:
+    • What to say at each step
+    • How to handle questions
+    • Common objections and responses
+    • Success indicators
+
+
+📖 Full Documentation:
+
+    README: /opt/steve/prototype/README-PROTOTYPE.md
+    
+    Includes:
+    • Test scenarios
+    • Customization guide
+    • Integration instructions
+    • Next steps after approval
+
+
+⚡ Troubleshooting:
+
+    File won't load?
+    → Check file is <10KB and .pem/.crt/.cer format
+    
+    Validation fails?
+    → Ensure certificate has BEGIN/END markers
+    
+    Can't select file?
+    → Try paste method instead
+    
+    Browser issues?
+    → Use Chrome or Firefox (latest version)
+
+
+📞 Need Help?
+
+    Check the documentation:
+    /opt/steve/IMPLEMENTATION_SUMMARY.md
+    /opt/steve/OCPP16_SECURITY_IMPLEMENTATION_PLAN.md
+
+
+🎯 This is a PROTOTYPE:
+
+    ✓ Shows UI and workflow
+    ✓ Validates certificate format  
+    ✓ Demonstrates user experience
+    
+    ✗ Doesn't send real OCPP messages (yet)
+    ✗ Doesn't store in database (yet)
+    ✗ Doesn't connect to charge points (yet)
+    
+    Full implementation: 8-11 weeks after approval
+
+
+═══════════════════════════════════════════════════════════════════
+
+Ready? Let's go! 🚀
+
+    firefox /opt/steve/prototype/views/InstallCertificate.html
+
+═══════════════════════════════════════════════════════════════════

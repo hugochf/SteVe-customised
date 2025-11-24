@@ -1,0 +1,76 @@
+╔══════════════════════════════════════════════════════════════════╗
+║              🎯 EASIEST WAY TO VIEW THE PROTOTYPE                ║
+╚══════════════════════════════════════════════════════════════════╝
+
+The AWS Security Group configuration is complex. Here's the SIMPLEST solution:
+
+════════════════════════════════════════════════════════════════════
+✅ OPTION 1: DOWNLOAD THE FILE (30 seconds)
+════════════════════════════════════════════════════════════════════
+
+On YOUR computer, run:
+
+    scp ubuntu@54.199.167.120:/opt/steve/prototype/views/InstallCertificate.html ~/Desktop/prototype.html
+
+Then double-click the file to open it in your browser!
+
+✓ No AWS configuration needed
+✓ No server needed
+✓ Works offline
+✓ Can email to stakeholders
+✓ Everyone can view it
+
+════════════════════════════════════════════════════════════════════
+✅ OPTION 2: SSH TUNNEL (Works immediately!)
+════════════════════════════════════════════════════════════════════
+
+On YOUR computer, run:
+
+    ssh -L 8889:localhost:8889 ubuntu@54.199.167.120
+
+Keep that terminal open, then in browser:
+
+    http://localhost:8889/InstallCertificate.html
+
+✓ No AWS configuration needed
+✓ Secure encrypted connection
+✓ Works immediately
+
+════════════════════════════════════════════════════════════════════
+⚠️  OPTION 3: FIX AWS SECURITY GROUP (If you really want public URL)
+════════════════════════════════════════════════════════════════════
+
+IMPORTANT: Your instance IP is 54.199.167.120 (NOT 54.248.208.140)
+
+1. AWS Console → EC2 → Instances
+2. Find instance: 54.199.167.120
+3. Click instance → Security tab
+4. Click the security group link (e.g., sg-xxxxx)
+5. Edit inbound rules → Add rule:
+   Type: Custom TCP
+   Port: 8889
+   Source: 0.0.0.0/0
+6. Save rules
+7. Wait 60 seconds
+
+Then: http://54.199.167.120:8889/InstallCertificate.html
+
+════════════════════════════════════════════════════════════════════
+
+🎁 BONUS: Share with Team
+
+Once you download the file:
+1. Email it to stakeholders
+2. Upload to shared drive
+3. Everyone can view it without any server access!
+
+The file is completely self-contained (HTML + CSS + JavaScript all in one).
+
+════════════════════════════════════════════════════════════════════
+
+MY RECOMMENDATION: Use Option 1 (Download)
+
+It's the simplest, fastest, and most flexible solution!
+
+════════════════════════════════════════════════════════════════════
+
