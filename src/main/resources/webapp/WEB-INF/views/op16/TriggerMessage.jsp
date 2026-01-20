@@ -46,6 +46,7 @@
             <li><a href="${ctxPath}/manager/operations/${opVersion}/SetChargingProfile">Set Charging Profile</a></li>
         	<hr>
 	<li><a href="${ctxPath}/manager/operations/${opVersion}/security/InstallCertificate">Install Certificate</a></li>
+	<li><a href="${ctxPath}/manager/operations/${opVersion}/security/DeleteCertificate">Delete Certificate</a></li>
 </ul>
     </div>
     <div class="op16-content">

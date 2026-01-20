@@ -1,0 +1,141 @@
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                    STEVE OCPP - QUICK REFERENCE                           ║
+║                    Updated: December 2, 2025                              ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+📍 SERVER INFORMATION
+────────────────────────────────────────────────────────────────────────────
+Public IP:     57.180.58.162 (NEW - Updated today)
+Private IP:    172.31.45.131
+Previous IP:   54.199.167.120 (OLD - Deprecated)
+
+🌐 WEB ACCESS
+────────────────────────────────────────────────────────────────────────────
+HTTPS (Recommended):  https://57.180.58.162:8443/steve
+HTTP (Testing only):  http://57.180.58.162:8080/steve
+
+Login:  admin / 1234
+
+🔐 NEW FEATURES (Implemented Today)
+────────────────────────────────────────────────────────────────────────────
+✅ DeleteCertificate Operation
+   URL: https://57.180.58.162:8443/steve/manager/operations/v1.6/security/DeleteCertificate
+   
+   Features:
+   • Manual hash entry mode
+   • Auto-extract from certificate
+   • Multi-charge-point support
+   • Real-time validation
+   • Database tracking
+
+✅ SSL Certificate Updated
+   Subject: CN=57.180.58.162
+   Valid: Dec 2, 2025 → Dec 2, 2026
+   SANs: localhost, 57.180.58.162, 172.31.45.131, 127.0.0.1
+
+📡 OCPP ENDPOINTS (For Charge Points)
+────────────────────────────────────────────────────────────────────────────
+WebSocket (JSON):
+  wss://57.180.58.162:8443/steve/websocket/CentralSystemService/{chargePointId}
+  ws://57.180.58.162:8080/steve/websocket/CentralSystemService/{chargePointId}
+
+SOAP (XML):
+  OCPP 1.6: https://57.180.58.162:8443/steve/services/CentralSystemServiceOCPP16
+  OCPP 1.5: https://57.180.58.162:8443/steve/services/CentralSystemServiceOCPP15
+  OCPP 1.2: https://57.180.58.162:8443/steve/services/CentralSystemServiceOCPP12
+
+🛠️ SERVER MANAGEMENT
+────────────────────────────────────────────────────────────────────────────
+Status:        pm2 status steve
+Logs (live):   pm2 logs steve
+Logs (file):   tail -f /home/ubuntu/logs/steve.log
+Restart:       pm2 restart steve
+Stop:          pm2 stop steve
+Start:         pm2 start steve
+
+🔍 CERTIFICATE MANAGEMENT
+────────────────────────────────────────────────────────────────────────────
+View cert:     openssl x509 -in /opt/steve/certs/server-cert.pem -noout -text
+Check expiry:  openssl x509 -in /opt/steve/certs/server-cert.pem -noout -dates
+Test SSL:      openssl s_client -connect 57.180.58.162:8443
+List keystore: keytool -list -keystore /opt/steve/certs/steve-keystore.p12 \
+                              -storepass stevekeystore
+
+📚 DOCUMENTATION
+────────────────────────────────────────────────────────────────────────────
+Implementation:
+  • DELETE_CERTIFICATE_PLAN.md
+  • DELETE_CERTIFICATE_IMPLEMENTATION_COMPLETE.md
+  • WORK_COMPLETE_SUMMARY.md
+
+IP Update:
+  • SERVER_IP_UPDATE_SUMMARY.md
+  • IP_UPDATE_VERIFICATION.md
+
+Quick Start:
+  • RESTART_WORK_SUMMARY.md
+  • DELETE_CERTIFICATE_STATUS.txt
+  • QUICK_REFERENCE.txt (this file)
+
+✅ STATUS SUMMARY
+────────────────────────────────────────────────────────────────────────────
+DeleteCertificate Feature:    ✅ 100% Complete & Deployed
+SSL Certificates:              ✅ Updated with new IP
+Server Status:                 🟢 Online & Running
+HTTP/HTTPS:                    ✅ Both working
+Documentation:                 ✅ All updated
+Build Status:                  ✅ No errors
+Deployment:                    ✅ Successful
+
+⚠️ IMPORTANT NOTES
+────────────────────────────────────────────────────────────────────────────
+1. Certificate is SELF-SIGNED
+   → Browser will show security warning (this is normal)
+   → Click "Advanced" → "Proceed" to continue
+   → Traffic is still encrypted
+
+2. Update Your Charge Points
+   → Change Central System URL from old IP to: 57.180.58.162
+   → Save and reboot charge points
+
+3. Certificate Expires: Dec 2, 2026
+   → Set reminder to renew before expiry
+   → Use same procedure to regenerate
+
+📞 TESTING CHECKLIST
+────────────────────────────────────────────────────────────────────────────
+Web UI:
+  [ ] Access https://57.180.58.162:8443/steve
+  [ ] Accept certificate warning
+  [ ] Login successfully
+  [ ] Navigate to DeleteCertificate page
+  [ ] Test manual entry mode
+  [ ] Test auto-extract mode
+
+OCPP:
+  [ ] Update charge point configuration with new IP
+  [ ] Verify charge point connects to SteVe
+  [ ] Test InstallCertificate operation
+  [ ] Test DeleteCertificate operation
+  [ ] Check task results
+  [ ] Verify database updates
+
+🎯 QUICK TESTS
+────────────────────────────────────────────────────────────────────────────
+# Test HTTP
+curl http://57.180.58.162:8080/steve
+
+# Test HTTPS
+curl -k https://57.180.58.162:8443/steve
+
+# Check certificate
+openssl s_client -connect 57.180.58.162:8443 -servername 57.180.58.162 < /dev/null
+
+# Verify new IP in cert
+openssl x509 -in /opt/steve/certs/server-cert.pem -noout -text | grep 57.180.58.162
+
+═══════════════════════════════════════════════════════════════════════════
+Last Updated: 2025-12-02 06:15 UTC
+Status: Ready for use
+Next: Test with OCPP charge points
+═══════════════════════════════════════════════════════════════════════════

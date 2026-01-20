@@ -5,6 +5,6 @@ subjectAltName = @alt_names
 
 [alt_names]
 DNS.1 = localhost
-IP.1 = 54.199.167.120
+IP.1 = 13.230.126.117
 IP.2 = 172.31.45.131
 IP.3 = 127.0.0.1

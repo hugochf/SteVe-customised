@@ -1,0 +1,5 @@
+{
+    "java.jdt.ls.vmargs": "-XX:+UseParallelGC -XX:GCTimeRatio=4 -XX:AdaptiveSizePolicyWeight=90 -Xmx512m -Xms100m",
+    "java.configuration.runtimes": [],
+    "java.import.generatesMetadataFilesAtProjectRoot": false
+}

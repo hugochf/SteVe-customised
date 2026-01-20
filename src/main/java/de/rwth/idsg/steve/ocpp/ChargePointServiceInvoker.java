@@ -38,6 +38,7 @@ import de.rwth.idsg.steve.ocpp.task.TriggerMessageTask;
 import de.rwth.idsg.steve.ocpp.task.UnlockConnectorTask;
 import de.rwth.idsg.steve.ocpp.task.UpdateFirmwareTask;
 import de.rwth.idsg.steve.ocpp.task.InstallCertificateTask;
+import de.rwth.idsg.steve.ocpp.task.DeleteCertificateTask;
 import de.rwth.idsg.steve.repository.dto.ChargePointSelect;
 
 /**
@@ -101,4 +102,6 @@ public interface ChargePointServiceInvoker {
     // -------------------------------------------------------------------------
 
     void installCertificate(ChargePointSelect cp, InstallCertificateTask task);
+
+    void deleteCertificate(ChargePointSelect cp, DeleteCertificateTask task);
 }

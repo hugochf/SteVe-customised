@@ -58,11 +58,15 @@ public class ChargePointServiceJsonInvoker {
      * Just a wrapper to make try-catch block and exception handling stand out
      */
     public void runPipeline(ChargePointSelect cps, CommunicationTask task) {
+        log.info("runPipeline called for chargeBoxId={}, task={}", cps.getChargeBoxId(),
+                task.getClass().getSimpleName());
         try {
             run(cps, task);
+            log.info("runPipeline completed successfully for chargeBoxId={}", cps.getChargeBoxId());
         } catch (Exception e) {
-            log.error("Exception occurred", e);
-            // Outgoing call failed due to technical problems. Pass the exception to handler to inform the user
+            log.error("Exception occurred in runPipeline for chargeBoxId={}", cps.getChargeBoxId(), e);
+            // Outgoing call failed due to technical problems. Pass the exception to handler
+            // to inform the user
             task.failed(cps.getChargeBoxId(), e);
         }
     }
@@ -72,29 +76,39 @@ public class ChargePointServiceJsonInvoker {
      */
     private void run(ChargePointSelect cps, CommunicationTask task) {
         var chargeBoxId = cps.getChargeBoxId();
+        log.info("run() called for chargeBoxId={}, protocol={}", chargeBoxId, cps.getOcppProtocol());
 
         var endpoint = switch (cps.getOcppProtocol().getVersion()) {
             case V_12 -> ocpp12WebSocketEndpoint;
             case V_15 -> ocpp15WebSocketEndpoint;
             case V_16 -> ocpp16WebSocketEndpoint;
         };
+        log.info("Selected endpoint: {} for protocol version {}", endpoint.getClass().getSimpleName(),
+                cps.getOcppProtocol().getVersion());
 
         var typeStore = switch (cps.getOcppProtocol().getVersion()) {
             case V_12 -> Ocpp12TypeStore.INSTANCE;
             case V_15 -> Ocpp15TypeStore.INSTANCE;
             case V_16 -> Ocpp16TypeStore.INSTANCE;
         };
+        log.info("Type store selected: {}", typeStore.getClass().getSimpleName());
 
+        log.info("Getting OCPP request from task...");
         RequestType request = switch (cps.getOcppProtocol().getVersion()) {
             case V_12 -> task.getOcpp12Request();
             case V_15 -> task.getOcpp15Request();
             case V_16 -> task.getOcpp16Request();
         };
+        log.info("Request obtained: {}", request.getClass().getSimpleName());
 
+        log.info("Finding action/response pair...");
         ActionResponsePair pair = typeStore.findActionResponse(request);
         if (pair == null) {
+            log.error("Action name not found for request: {}", request.getClass().getSimpleName());
             throw new SteveException("Action name is not found");
         }
+        log.info("Action/response pair found: action={}, response={}", pair.getAction(),
+                pair.getResponseClass().getSimpleName());
 
         OcppJsonCall call = new OcppJsonCall();
         call.setMessageId(UUID.randomUUID().toString());

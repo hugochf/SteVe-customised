@@ -37,4 +37,9 @@
     <logger name="org.apache.tomcat.util" level="WARN"/>
     <logger name="jndi" level="WARN"/>
 
+    <!-- Enable WebSocket message logging to see actual OCPP messages -->
+    <logger name="de.rwth.idsg.steve.ocpp.ws.WebSocketLogger" level="INFO" additivity="false">
+        <appender-ref ref="FILE" />
+    </logger>
+
 </configuration>

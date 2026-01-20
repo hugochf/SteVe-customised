@@ -25,6 +25,7 @@
         <hr>
         <li class="menu-section-header">Security Operations</li>
         <li><a href="${ctxPath}/manager/operations/${opVersion}/security/InstallCertificate">Install Certificate</a></li>
+        <li><a href="${ctxPath}/manager/operations/${opVersion}/security/DeleteCertificate">Delete Certificate</a></li>
     </ul>
 </div>
 

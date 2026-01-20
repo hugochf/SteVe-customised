@@ -39,6 +39,7 @@ import de.rwth.idsg.steve.ocpp.task.TriggerMessageTask;
 import de.rwth.idsg.steve.ocpp.task.UnlockConnectorTask;
 import de.rwth.idsg.steve.ocpp.task.UpdateFirmwareTask;
 import de.rwth.idsg.steve.ocpp.task.InstallCertificateTask;
+import de.rwth.idsg.steve.ocpp.task.DeleteCertificateTask;
 import de.rwth.idsg.steve.ocpp.ws.ChargePointServiceJsonInvoker;
 import de.rwth.idsg.steve.repository.dto.ChargePointSelect;
 import lombok.RequiredArgsConstructor;
@@ -245,6 +246,15 @@ public class ChargePointServiceInvokerImpl implements ChargePointServiceInvoker 
     public void installCertificate(ChargePointSelect cp, InstallCertificateTask task) {
         if (cp.isSoap()) {
             chargePointServiceSoapInvoker.installCertificate(cp, task);
+        } else {
+            chargePointServiceJsonInvoker.runPipeline(cp, task);
+        }
+    }
+
+    @Override
+    public void deleteCertificate(ChargePointSelect cp, DeleteCertificateTask task) {
+        if (cp.isSoap()) {
+            chargePointServiceSoapInvoker.deleteCertificate(cp, task);
         } else {
             chargePointServiceJsonInvoker.runPipeline(cp, task);
         }

@@ -43,6 +43,7 @@ import de.rwth.idsg.steve.ocpp.task.TriggerMessageTask;
 import de.rwth.idsg.steve.ocpp.task.UnlockConnectorTask;
 import de.rwth.idsg.steve.ocpp.task.UpdateFirmwareTask;
 import de.rwth.idsg.steve.ocpp.task.InstallCertificateTask;
+import de.rwth.idsg.steve.ocpp.task.DeleteCertificateTask;
 import de.rwth.idsg.steve.repository.ChargingProfileRepository;
 import de.rwth.idsg.steve.repository.ReservationRepository;
 import de.rwth.idsg.steve.repository.TaskStore;
@@ -70,6 +71,7 @@ import de.rwth.idsg.steve.web.dto.ocpp.TriggerMessageParams;
 import de.rwth.idsg.steve.web.dto.ocpp.UnlockConnectorParams;
 import de.rwth.idsg.steve.web.dto.ocpp.UpdateFirmwareParams;
 import de.rwth.idsg.steve.web.dto.ocpp.InstallCertificateParams;
+import de.rwth.idsg.steve.web.dto.ocpp.DeleteCertificateParams;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import ocpp.cp._2015._10.ChargingProfilePurposeType;
@@ -103,7 +105,7 @@ public class ChargePointServiceClient {
 
     @SafeVarargs
     public final int changeAvailability(ChangeAvailabilityParams params,
-                                        OcppCallback<String>... callbacks) {
+            OcppCallback<String>... callbacks) {
         ChangeAvailabilityTask task = new ChangeAvailabilityTask(params);
 
         for (var callback : callbacks) {
@@ -111,15 +113,15 @@ public class ChargePointServiceClient {
         }
 
         BackgroundService.with(asyncTaskExecutor)
-            .forEach(task.getParams().getChargePointSelectList())
-            .execute(c -> invoker.changeAvailability(c, task));
+                .forEach(task.getParams().getChargePointSelectList())
+                .execute(c -> invoker.changeAvailability(c, task));
 
         return taskStore.add(task);
     }
 
     @SafeVarargs
     public final int changeConfiguration(ChangeConfigurationParams params,
-                                         OcppCallback<String>... callbacks) {
+            OcppCallback<String>... callbacks) {
         ChangeConfigurationTask task = new ChangeConfigurationTask(params);
 
         for (var callback : callbacks) {
@@ -127,15 +129,15 @@ public class ChargePointServiceClient {
         }
 
         BackgroundService.with(asyncTaskExecutor)
-            .forEach(task.getParams().getChargePointSelectList())
-            .execute(c -> invoker.changeConfiguration(c, task));
+                .forEach(task.getParams().getChargePointSelectList())
+                .execute(c -> invoker.changeConfiguration(c, task));
 
         return taskStore.add(task);
     }
 
     @SafeVarargs
     public final int clearCache(MultipleChargePointSelect params,
-                                OcppCallback<String>... callbacks) {
+            OcppCallback<String>... callbacks) {
         ClearCacheTask task = new ClearCacheTask(params);
 
         for (var callback : callbacks) {
@@ -143,15 +145,15 @@ public class ChargePointServiceClient {
         }
 
         BackgroundService.with(asyncTaskExecutor)
-            .forEach(task.getParams().getChargePointSelectList())
-            .execute(c -> invoker.clearCache(c, task));
+                .forEach(task.getParams().getChargePointSelectList())
+                .execute(c -> invoker.clearCache(c, task));
 
         return taskStore.add(task);
     }
 
     @SafeVarargs
     public final int getDiagnostics(GetDiagnosticsParams params,
-                                    OcppCallback<String>... callbacks) {
+            OcppCallback<String>... callbacks) {
         GetDiagnosticsTask task = new GetDiagnosticsTask(params);
 
         for (var callback : callbacks) {
@@ -159,15 +161,15 @@ public class ChargePointServiceClient {
         }
 
         BackgroundService.with(asyncTaskExecutor)
-            .forEach(task.getParams().getChargePointSelectList())
-            .execute(c -> invoker.getDiagnostics(c, task));
+                .forEach(task.getParams().getChargePointSelectList())
+                .execute(c -> invoker.getDiagnostics(c, task));
 
         return taskStore.add(task);
     }
 
     @SafeVarargs
     public final int reset(ResetParams params,
-                           OcppCallback<String>... callbacks) {
+            OcppCallback<String>... callbacks) {
         ResetTask task = new ResetTask(params);
 
         for (var callback : callbacks) {
@@ -175,15 +177,15 @@ public class ChargePointServiceClient {
         }
 
         BackgroundService.with(asyncTaskExecutor)
-            .forEach(task.getParams().getChargePointSelectList())
-            .execute(c -> invoker.reset(c, task));
+                .forEach(task.getParams().getChargePointSelectList())
+                .execute(c -> invoker.reset(c, task));
 
         return taskStore.add(task);
     }
 
     @SafeVarargs
     public final int updateFirmware(UpdateFirmwareParams params,
-                                    OcppCallback<String>... callbacks) {
+            OcppCallback<String>... callbacks) {
         UpdateFirmwareTask task = new UpdateFirmwareTask(params);
 
         for (var callback : callbacks) {
@@ -191,8 +193,8 @@ public class ChargePointServiceClient {
         }
 
         BackgroundService.with(asyncTaskExecutor)
-            .forEach(task.getParams().getChargePointSelectList())
-            .execute(c -> invoker.updateFirmware(c, task));
+                .forEach(task.getParams().getChargePointSelectList())
+                .execute(c -> invoker.updateFirmware(c, task));
 
         return taskStore.add(task);
     }
@@ -203,7 +205,7 @@ public class ChargePointServiceClient {
 
     @SafeVarargs
     public final int remoteStartTransaction(RemoteStartTransactionParams params,
-                                            OcppCallback<String>... callbacks) {
+            OcppCallback<String>... callbacks) {
         ocpp.cp._2015._10.ChargingProfile chargingProfile = null;
         Integer chargingProfilePk = params.getChargingProfilePk();
         if (chargingProfilePk != null) {
@@ -221,15 +223,15 @@ public class ChargePointServiceClient {
         }
 
         BackgroundService.with(asyncTaskExecutor)
-            .forFirst(task.getParams().getChargePointSelectList())
-            .execute(c -> invoker.remoteStartTransaction(c, task));
+                .forFirst(task.getParams().getChargePointSelectList())
+                .execute(c -> invoker.remoteStartTransaction(c, task));
 
         return taskStore.add(task);
     }
 
     @SafeVarargs
     public final int remoteStopTransaction(RemoteStopTransactionParams params,
-                                           OcppCallback<String>... callbacks) {
+            OcppCallback<String>... callbacks) {
         RemoteStopTransactionTask task = new RemoteStopTransactionTask(params);
 
         for (var callback : callbacks) {
@@ -237,15 +239,15 @@ public class ChargePointServiceClient {
         }
 
         BackgroundService.with(asyncTaskExecutor)
-            .forFirst(task.getParams().getChargePointSelectList())
-            .execute(c -> invoker.remoteStopTransaction(c, task));
+                .forFirst(task.getParams().getChargePointSelectList())
+                .execute(c -> invoker.remoteStopTransaction(c, task));
 
         return taskStore.add(task);
     }
 
     @SafeVarargs
     public final int unlockConnector(UnlockConnectorParams params,
-                                     OcppCallback<String>... callbacks) {
+            OcppCallback<String>... callbacks) {
         UnlockConnectorTask task = new UnlockConnectorTask(params);
 
         for (var callback : callbacks) {
@@ -253,8 +255,8 @@ public class ChargePointServiceClient {
         }
 
         BackgroundService.with(asyncTaskExecutor)
-            .forFirst(task.getParams().getChargePointSelectList())
-            .execute(c -> invoker.unlockConnector(c, task));
+                .forFirst(task.getParams().getChargePointSelectList())
+                .execute(c -> invoker.unlockConnector(c, task));
 
         return taskStore.add(task);
     }
@@ -265,7 +267,7 @@ public class ChargePointServiceClient {
 
     @SafeVarargs
     public final int dataTransfer(DataTransferParams params,
-                                  OcppCallback<DataTransferTask.ResponseWrapper>... callbacks) {
+            OcppCallback<DataTransferTask.ResponseWrapper>... callbacks) {
         DataTransferTask task = new DataTransferTask(params);
 
         for (var callback : callbacks) {
@@ -273,15 +275,15 @@ public class ChargePointServiceClient {
         }
 
         BackgroundService.with(asyncTaskExecutor)
-            .forEach(task.getParams().getChargePointSelectList())
-            .execute(c -> invoker.dataTransfer(c, task));
+                .forEach(task.getParams().getChargePointSelectList())
+                .execute(c -> invoker.dataTransfer(c, task));
 
         return taskStore.add(task);
     }
 
     @SafeVarargs
     public final int getConfiguration(GetConfigurationParams params,
-                                      OcppCallback<GetConfigurationTask.ResponseWrapper>... callbacks) {
+            OcppCallback<GetConfigurationTask.ResponseWrapper>... callbacks) {
         GetConfigurationTask task = new GetConfigurationTask(params);
 
         for (var callback : callbacks) {
@@ -289,15 +291,15 @@ public class ChargePointServiceClient {
         }
 
         BackgroundService.with(asyncTaskExecutor)
-            .forEach(task.getParams().getChargePointSelectList())
-            .execute(c -> invoker.getConfiguration(c, task));
+                .forEach(task.getParams().getChargePointSelectList())
+                .execute(c -> invoker.getConfiguration(c, task));
 
         return taskStore.add(task);
     }
 
     @SafeVarargs
     public final int getLocalListVersion(MultipleChargePointSelect params,
-                                         OcppCallback<String>... callbacks) {
+            OcppCallback<String>... callbacks) {
         GetLocalListVersionTask task = new GetLocalListVersionTask(params);
 
         for (var callback : callbacks) {
@@ -305,15 +307,15 @@ public class ChargePointServiceClient {
         }
 
         BackgroundService.with(asyncTaskExecutor)
-            .forEach(task.getParams().getChargePointSelectList())
-            .execute(c -> invoker.getLocalListVersion(c, task));
+                .forEach(task.getParams().getChargePointSelectList())
+                .execute(c -> invoker.getLocalListVersion(c, task));
 
         return taskStore.add(task);
     }
 
     @SafeVarargs
     public final int sendLocalList(SendLocalListParams params,
-                                   OcppCallback<String>... callbacks) {
+            OcppCallback<String>... callbacks) {
         SendLocalListTask task = new SendLocalListTask(params, ocppTagService);
 
         for (var callback : callbacks) {
@@ -321,8 +323,8 @@ public class ChargePointServiceClient {
         }
 
         BackgroundService.with(asyncTaskExecutor)
-            .forEach(task.getParams().getChargePointSelectList())
-            .execute(c -> invoker.sendLocalList(c, task));
+                .forEach(task.getParams().getChargePointSelectList())
+                .execute(c -> invoker.sendLocalList(c, task));
 
         return taskStore.add(task);
     }
@@ -333,16 +335,16 @@ public class ChargePointServiceClient {
 
     @SafeVarargs
     public final int reserveNow(ReserveNowParams params,
-                                OcppCallback<String>... callbacks) {
+            OcppCallback<String>... callbacks) {
         List<ChargePointSelect> list = params.getChargePointSelectList();
 
         InsertReservationParams res = InsertReservationParams.builder()
-            .idTag(params.getIdTag())
-            .chargeBoxId(list.get(0).getChargeBoxId())
-            .connectorId(params.getConnectorId())
-            .startTimestamp(DateTime.now())
-            .expiryTimestamp(params.getExpiry())
-            .build();
+                .idTag(params.getIdTag())
+                .chargeBoxId(list.get(0).getChargeBoxId())
+                .connectorId(params.getConnectorId())
+                .startTimestamp(DateTime.now())
+                .expiryTimestamp(params.getExpiry())
+                .build();
 
         int reservationId = reservationRepository.insert(res);
         String parentIdTag = ocppTagService.getParentIdtag(params.getIdTag());
@@ -355,15 +357,15 @@ public class ChargePointServiceClient {
         }
 
         BackgroundService.with(asyncTaskExecutor)
-            .forFirst(task.getParams().getChargePointSelectList())
-            .execute(c -> invoker.reserveNow(c, task));
+                .forFirst(task.getParams().getChargePointSelectList())
+                .execute(c -> invoker.reserveNow(c, task));
 
         return taskStore.add(task);
     }
 
     @SafeVarargs
     public final int cancelReservation(CancelReservationParams params,
-                                       OcppCallback<String>... callbacks) {
+            OcppCallback<String>... callbacks) {
         CancelReservationTask task = new CancelReservationTask(params, reservationRepository);
 
         for (var callback : callbacks) {
@@ -371,8 +373,8 @@ public class ChargePointServiceClient {
         }
 
         BackgroundService.with(asyncTaskExecutor)
-            .forFirst(task.getParams().getChargePointSelectList())
-            .execute(c -> invoker.cancelReservation(c, task));
+                .forFirst(task.getParams().getChargePointSelectList())
+                .execute(c -> invoker.cancelReservation(c, task));
 
         return taskStore.add(task);
     }
@@ -383,7 +385,7 @@ public class ChargePointServiceClient {
 
     @SafeVarargs
     public final int triggerMessage(TriggerMessageParams params,
-                                    OcppCallback<String>... callbacks) {
+            OcppCallback<String>... callbacks) {
         TriggerMessageTask task = new TriggerMessageTask(params);
 
         for (var callback : callbacks) {
@@ -391,39 +393,40 @@ public class ChargePointServiceClient {
         }
 
         BackgroundService.with(asyncTaskExecutor)
-            .forEach(task.getParams().getChargePointSelectList())
-            .execute(c -> invoker.triggerMessage(c, task));
+                .forEach(task.getParams().getChargePointSelectList())
+                .execute(c -> invoker.triggerMessage(c, task));
 
         return taskStore.add(task);
     }
 
     @SafeVarargs
     public final int setChargingProfile(SetChargingProfileTask task,
-                                        OcppCallback<String>... callbacks) {
+            OcppCallback<String>... callbacks) {
         for (var callback : callbacks) {
             task.addCallback(callback);
         }
 
         BackgroundService.with(asyncTaskExecutor)
-            .forEach(task.getParams().getChargePointSelectList())
-            .execute(c -> invoker.setChargingProfile(c, task));
+                .forEach(task.getParams().getChargePointSelectList())
+                .execute(c -> invoker.setChargingProfile(c, task));
 
         return taskStore.add(task);
     }
 
     @SafeVarargs
     public final int setChargingProfile(SetChargingProfileParams params,
-                                        OcppCallback<String>... callbacks) {
+            OcppCallback<String>... callbacks) {
         ChargingProfile.Details details = chargingProfileRepository.getDetails(params.getChargingProfilePk());
 
-        SetChargingProfileTaskFromDB task = new SetChargingProfileTaskFromDB(params, details, chargingProfileRepository);
+        SetChargingProfileTaskFromDB task = new SetChargingProfileTaskFromDB(params, details,
+                chargingProfileRepository);
 
         return setChargingProfile(task, callbacks);
     }
 
     @SafeVarargs
     public final int clearChargingProfile(ClearChargingProfileParams params,
-                                          OcppCallback<String>... callbacks) {
+            OcppCallback<String>... callbacks) {
         ClearChargingProfileTask task = new ClearChargingProfileTask(params, chargingProfileRepository);
 
         for (var callback : callbacks) {
@@ -431,15 +434,15 @@ public class ChargePointServiceClient {
         }
 
         BackgroundService.with(asyncTaskExecutor)
-            .forEach(task.getParams().getChargePointSelectList())
-            .execute(c -> invoker.clearChargingProfile(c, task));
+                .forEach(task.getParams().getChargePointSelectList())
+                .execute(c -> invoker.clearChargingProfile(c, task));
 
         return taskStore.add(task);
     }
 
     @SafeVarargs
     public final int getCompositeSchedule(GetCompositeScheduleParams params,
-                                          OcppCallback<GetCompositeScheduleResponse>... callbacks) {
+            OcppCallback<GetCompositeScheduleResponse>... callbacks) {
         GetCompositeScheduleTask task = new GetCompositeScheduleTask(params);
 
         for (var callback : callbacks) {
@@ -447,8 +450,8 @@ public class ChargePointServiceClient {
         }
 
         BackgroundService.with(asyncTaskExecutor)
-            .forEach(task.getParams().getChargePointSelectList())
-            .execute(c -> invoker.getCompositeSchedule(c, task));
+                .forEach(task.getParams().getChargePointSelectList())
+                .execute(c -> invoker.getCompositeSchedule(c, task));
 
         return taskStore.add(task);
     }
@@ -459,7 +462,7 @@ public class ChargePointServiceClient {
 
     @SafeVarargs
     public final int installCertificate(InstallCertificateParams params,
-                                        OcppCallback<String>... callbacks) {
+            OcppCallback<String>... callbacks) {
         InstallCertificateTask task = new InstallCertificateTask(params, certificateService);
 
         for (var callback : callbacks) {
@@ -467,10 +470,42 @@ public class ChargePointServiceClient {
         }
 
         BackgroundService.with(asyncTaskExecutor)
-            .forEach(task.getParams().getChargePointSelectList())
-            .execute(c -> invoker.installCertificate(c, task));
+                .forEach(task.getParams().getChargePointSelectList())
+                .execute(c -> invoker.installCertificate(c, task));
 
         return taskStore.add(task);
+    }
+
+    @SafeVarargs
+    public final int deleteCertificate(DeleteCertificateParams params,
+            OcppCallback<String>... callbacks) {
+        log.info("=== DeleteCertificate Command Initiated ===");
+        log.info("Target charge points: {}", params.getChargePointSelectList().size());
+        for (var cp : params.getChargePointSelectList()) {
+            log.info("  - Charge Point: {} ({})", cp.getChargeBoxId(), cp.getEndpointAddress());
+        }
+        log.info("Certificate identification:");
+        log.info("  - Hash Algorithm: {}", params.getHashAlgorithm());
+        log.info("  - Issuer Name Hash: {}", params.getIssuerNameHash());
+        log.info("  - Issuer Key Hash: {}", params.getIssuerKeyHash());
+        log.info("  - Serial Number: {}", params.getSerialNumber());
+
+        DeleteCertificateTask task = new DeleteCertificateTask(params, certificateService);
+
+        for (var callback : callbacks) {
+            task.addCallback(callback);
+        }
+
+        BackgroundService.with(asyncTaskExecutor)
+                .forEach(task.getParams().getChargePointSelectList())
+                .execute(c -> {
+                    log.info("Sending DeleteCertificate to: {}", c.getChargeBoxId());
+                    invoker.deleteCertificate(c, task);
+                });
+
+        int taskId = taskStore.add(task);
+        log.info("=== DeleteCertificate task registered with ID: {} ===", taskId);
+        return taskId;
     }
 
 }

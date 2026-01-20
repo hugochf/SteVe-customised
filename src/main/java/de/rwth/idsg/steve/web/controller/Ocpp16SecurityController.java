@@ -20,7 +20,10 @@ package de.rwth.idsg.steve.web.controller;
 
 import de.rwth.idsg.steve.service.CertificateService;
 import de.rwth.idsg.steve.web.dto.ocpp.InstallCertificateParams;
+import de.rwth.idsg.steve.web.dto.ocpp.DeleteCertificateParams;
+import de.rwth.idsg.steve.service.dto.CertificateHashData;
 import ocpp.cp._2015._10.CertificateUseEnumType;
+import ocpp.cp._2015._10.HashAlgorithmEnumType;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -30,6 +33,10 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
@@ -48,9 +55,12 @@ import java.nio.charset.StandardCharsets;
 @RequestMapping(value = "/manager/operations/v1.6/security")
 public class Ocpp16SecurityController extends Ocpp16Controller {
 
-    @Autowired private CertificateService certificateService;
+    @Autowired
+    private CertificateService certificateService;
 
     private static final String INSTALL_CERTIFICATE_PATH = "/InstallCertificate";
+    private static final String DELETE_CERTIFICATE_PATH = "/DeleteCertificate";
+    private static final String EXTRACT_HASH_PATH = "/extractHashData";
     private static final String CERTIFICATE_LIST_PATH = "/certificates";
 
     // -------------------------------------------------------------------------
@@ -91,7 +101,7 @@ public class Ocpp16SecurityController extends Ocpp16Controller {
             RedirectAttributes redirectAttributes) {
 
         log.info("💚 POST InstallCertificate called");
-        
+
         // Handle file upload if provided (takes priority over textarea)
         if (certFile != null && !certFile.isEmpty()) {
             try {
@@ -101,19 +111,19 @@ public class Ocpp16SecurityController extends Ocpp16Controller {
                 log.info("💚 File uploaded successfully, length: {}", certificateContent.length());
             } catch (IOException e) {
                 log.error("❌ Failed to read certificate file", e);
-                result.rejectValue("certificate", "error.certificate.upload", 
-                                  "Failed to read certificate file: " + e.getMessage());
+                result.rejectValue("certificate", "error.certificate.upload",
+                        "Failed to read certificate file: " + e.getMessage());
             }
         }
-        
+
         log.info("💚 Certificate length: {}", params.getCertificate() != null ? params.getCertificate().length() : 0);
 
         // Validate certificate format
         if (!result.hasErrors() && !certificateService.validateCertificateFormat(params.getCertificate())) {
             result.rejectValue("certificate", "error.certificate.format",
-                              "Invalid certificate format. Must be valid PEM format with " +
-                              "-----BEGIN CERTIFICATE----- and -----END CERTIFICATE----- markers, " +
-                              "and not exceed 5500 characters.");
+                    "Invalid certificate format. Must be valid PEM format with " +
+                            "-----BEGIN CERTIFICATE----- and -----END CERTIFICATE----- markers, " +
+                            "and not exceed 5500 characters.");
         }
 
         if (result.hasErrors()) {
@@ -123,7 +133,8 @@ public class Ocpp16SecurityController extends Ocpp16Controller {
         }
 
         // Record in database first (for single charge point)
-        // Note: For multiple charge points, we only track the first one's certificate ID in params
+        // Note: For multiple charge points, we only track the first one's certificate
+        // ID in params
         // This is a limitation that could be improved in the future
         if (!params.getChargePointSelectList().isEmpty()) {
             String firstChargeBoxId = params.getChargePointSelectList().get(0).getChargeBoxId();
@@ -132,9 +143,9 @@ public class Ocpp16SecurityController extends Ocpp16Controller {
                     params.getCertificateType().value(),
                     params.getCertificate(),
                     "PENDING",
-                    null  // taskId not available yet
+                    null // taskId not available yet
             );
-            
+
             // Store certificate ID in params so the task can update status
             params.setCertificateId(certId);
             log.info("💚 Created certificate record ID: {} for chargeBoxId: {}", certId, firstChargeBoxId);
@@ -152,14 +163,99 @@ public class Ocpp16SecurityController extends Ocpp16Controller {
                         params.getCertificateType().value(),
                         params.getCertificate(),
                         "PENDING",
-                        taskId
-                );
+                        taskId);
             }
         }
 
-        redirectAttributes.addFlashAttribute("successMessage", 
-                "Certificate installation initiated. Task ID: " + taskId + ". Status will update automatically when charger responds.");
+        redirectAttributes.addFlashAttribute("successMessage",
+                "Certificate installation initiated. Task ID: " + taskId
+                        + ". Status will update automatically when charger responds.");
         return "redirect:/manager/operations/v1.6/security/certificates";
     }
-}
 
+    // -------------------------------------------------------------------------
+    // GET: Show DeleteCertificate form
+    // -------------------------------------------------------------------------
+
+    @RequestMapping(value = DELETE_CERTIFICATE_PATH, method = RequestMethod.GET)
+    public String getDeleteCertificate(Model model) {
+        log.info("GET DeleteCertificate called");
+        setCommonAttributes(model);
+        model.addAttribute("params", new DeleteCertificateParams());
+        model.addAttribute("hashAlgorithms", HashAlgorithmEnumType.values());
+        return "op16/security/DeleteCertificate";
+    }
+
+    // -------------------------------------------------------------------------
+    // POST: Execute DeleteCertificate operation
+    // -------------------------------------------------------------------------
+
+    @RequestMapping(value = DELETE_CERTIFICATE_PATH, method = RequestMethod.POST)
+    public String postDeleteCertificate(
+            @Valid @ModelAttribute("params") DeleteCertificateParams params,
+            BindingResult result, Model model, RedirectAttributes redirectAttributes) {
+
+        log.info("========================================");
+        log.info("POST DeleteCertificate called from web UI");
+        log.info("Charge Points: {}", params.getChargePointSelectList().size());
+        log.info("Hash Algorithm: {}", params.getHashAlgorithm());
+        log.info("Issuer Name Hash: {}", params.getIssuerNameHash());
+        log.info("Issuer Key Hash: {}", params.getIssuerKeyHash());
+        log.info("Serial Number: {}", params.getSerialNumber());
+        log.info("========================================");
+
+        if (result.hasErrors()) {
+            log.error("Validation errors: {}", result.getAllErrors());
+            setCommonAttributes(model);
+            model.addAttribute("hashAlgorithms", HashAlgorithmEnumType.values());
+            return "op16/security/DeleteCertificate";
+        }
+
+        int taskId = chargePointServiceClient.deleteCertificate(params);
+
+        log.info("DeleteCertificate command submitted successfully. Task ID: {}", taskId);
+        log.info("User will be redirected to: /manager/operations/tasks/{}", taskId);
+
+        redirectAttributes.addFlashAttribute("successMessage",
+                "Certificate deletion initiated. Task ID: " + taskId);
+
+        return "redirect:/manager/operations/tasks/" + taskId;
+    }
+
+    // -------------------------------------------------------------------------
+    // POST: AJAX endpoint to extract hash data from certificate
+    // -------------------------------------------------------------------------
+
+    @RequestMapping(value = EXTRACT_HASH_PATH, method = RequestMethod.POST)
+    @ResponseBody
+    public ResponseEntity<?> extractHashData(@RequestBody String certificate) {
+        try {
+            log.info("Extract hash data called");
+
+            // Handle JSON wrapping if present
+            String certContent = certificate;
+            if (certificate.startsWith("{") && certificate.contains("certificate")) {
+                // Parse JSON to get certificate field
+                int start = certificate.indexOf("\"certificate\"");
+                if (start != -1) {
+                    start = certificate.indexOf(":", start) + 1;
+                    int end = certificate.lastIndexOf("}");
+                    certContent = certificate.substring(start, end).trim();
+                    // Remove quotes
+                    if (certContent.startsWith("\"")) {
+                        certContent = certContent.substring(1, certContent.length() - 1);
+                    }
+                    // Unescape newlines
+                    certContent = certContent.replace("\\n", "\n");
+                }
+            }
+
+            CertificateHashData hashData = certificateService.extractCertificateHashData(certContent);
+            return ResponseEntity.ok(hashData);
+        } catch (Exception e) {
+            log.error("Failed to extract hash data", e);
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body("Failed to extract hash data: " + e.getMessage());
+        }
+    }
+}

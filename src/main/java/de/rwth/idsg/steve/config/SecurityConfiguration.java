@@ -92,9 +92,11 @@ public class SecurityConfiguration {
             // we need to disable CSRF for SOAP paths explicitly.
             // Also disable CSRF for multipart form uploads (InstallCertificate) as CSRF token handling
             // with multipart/form-data can be problematic. The endpoint is already protected by authentication.
+            // Also disable CSRF for AJAX endpoints that use JSON content type (extractHashData).
             .csrf(c -> c.ignoringRequestMatchers(
                 CONFIG.getCxfMapping() + "/**",
-                prefix + "/operations/v1.6/security/InstallCertificate"
+                prefix + "/operations/v1.6/security/InstallCertificate",
+                prefix + "/operations/v1.6/security/extractHashData"
             ))
             .formLogin(
                 req -> req.loginPage(prefix + "/signin").permitAll()
