@@ -108,6 +108,16 @@ public class SecurityConfiguration {
     }
 
     @Bean
+    @Order(0)
+    public SecurityFilterChain demoApiFilterChain(HttpSecurity http) throws Exception {
+        return http.securityMatcher("/api/demo/**")
+            .csrf(k -> k.disable())
+            .sessionManagement(k -> k.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            .authorizeHttpRequests(k -> k.anyRequest().permitAll())
+            .build();
+    }
+
+    @Bean
     @Order(1)
     public SecurityFilterChain apiKeyFilterChain(HttpSecurity http, ApiAuthenticationManager apiAuthenticationManager) throws Exception {
         return http.securityMatcher(CONFIG.getApiMapping() + "/**")

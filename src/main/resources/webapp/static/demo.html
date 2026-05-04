@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>EV Charger Demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.14/dist/full.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { min-height: 100dvh; background: #f0f4f8; font-family: 'Inter', sans-serif; display: flex; flex-direction: column; }
+        .timer-display {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(2.8rem, 14vw, 5.5rem);
+            letter-spacing: 0.05em;
+            line-height: 1;
+        }
+        .hero-header {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a8e 100%);
+            border-radius: 0 0 28px 28px;
+            padding: 28px 20px 32px;
+        }
+        .main-content { flex: 1; }
+        .bottom-bar {
+            position: sticky;
+            bottom: 0;
+            padding: 16px 0 24px;
+            background: linear-gradient(to top, #f0f4f8 60%, transparent);
+        }
+        .circle-btn {
+            width: 140px; height: 140px;
+            border-radius: 50%;
+            border: none;
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s cubic-bezier(.34,1.56,.64,1), box-shadow 0.3s, opacity 0.3s;
+        }
+        .circle-btn:active { transform: scale(0.90); }
+        .circle-btn.start-btn {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            box-shadow: 0 8px 30px rgba(34,197,94,0.4);
+        }
+        .circle-btn.stop-btn {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            box-shadow: 0 8px 30px rgba(239,68,68,0.4);
+        }
+        .circle-btn:disabled {
+            opacity: 1;
+            cursor: not-allowed;
+            transform: none;
+            background: #d1d5db !important;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08) !important;
+            color: #9ca3af;
+        }
+        .circle-btn.pop-in {
+            animation: popIn 0.4s cubic-bezier(.34,1.56,.64,1) forwards;
+        }
+        .circle-btn.pop-out {
+            animation: popOut 0.25s ease-in forwards;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes popOut {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(0.3); opacity: 0; }
+        }
+        .status-pulse { animation: pulse-ring 2s ease-in-out infinite; }
+        @keyframes pulse-ring {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+            50% { box-shadow: 0 0 0 12px rgba(34, 197, 94, 0); }
+        }
+        .status-pulse-blue { animation: pulse-blue 2s ease-in-out infinite; }
+        @keyframes pulse-blue {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
+            50% { box-shadow: 0 0 0 12px rgba(59, 130, 246, 0); }
+        }
+        .timer-card { background: #fff; border-radius: 20px; box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
+        .timer-card.charging { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border: 2px solid #93c5fd; }
+        .timer-card.completed { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border: 2px solid #86efac; }
+        /* Session complete slide animation */
+        .session-banner {
+            overflow: hidden;
+            max-height: 0;
+            opacity: 0;
+            transition: max-height 0.5s ease, opacity 0.4s ease, margin 0.4s ease;
+            margin-top: 0;
+        }
+        .session-banner.show {
+            max-height: 120px;
+            opacity: 1;
+            margin-top: 16px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="hero-header">
+        <div class="max-w-md mx-auto flex items-center justify-between">
+            <img src="/steve/static/images/company-logo.png" alt="Logo" class="h-14 object-contain"
+                 onerror="this.style.display='none'">
+            <span class="text-white/50 text-xs font-medium tracking-widest uppercase">Live Demo</span>
+        </div>
+    </div>
+
+    <div class="main-content max-w-md mx-auto px-4 pt-4 w-full">
+
+        <!-- Charger Selection + Status -->
+        <div class="bg-white rounded-2xl shadow-sm p-4">
+            <div class="flex items-start gap-4">
+                <img src="/steve/static/images/product-photo.png" alt="Product"
+                     class="w-20 h-20 rounded-xl object-cover border-2 border-gray-100 bg-white flex-shrink-0"
+                     onerror="this.style.display='none'">
+                <div class="flex-1 min-w-0 space-y-2.5">
+                    <select id="chargerSelect" class="select select-bordered w-full font-semibold text-base"
+                            onchange="onChargerChange()">
+                        <option disabled selected>Loading...</option>
+                    </select>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs text-gray-400 font-medium">Connector 1</span>
+                        <div id="statusBadge" class="badge badge-lg text-base px-6 py-4 badge-ghost font-bold">
+                            --
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timer Card -->
+        <div id="timerCard" class="timer-card p-6 text-center mt-4">
+            <div id="timerDisplay" class="timer-display text-gray-800 tabular-nums">
+                00:00:00
+            </div>
+            <p id="timerLabel" class="text-sm text-gray-400 mt-2 font-medium">Ready</p>
+        </div>
+
+        <!-- Session Complete Banner (animated) -->
+        <div id="sessionComplete" class="session-banner">
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-emerald-800">Session Complete</p>
+                        <p id="totalTime" class="text-sm text-emerald-600">Total: 00:00:00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Sticky bottom button area -->
+    <div class="bottom-bar">
+        <div class="max-w-md mx-auto flex justify-center">
+            <button id="startBtn" class="circle-btn start-btn" disabled onclick="startCharging()">
+                Start
+            </button>
+            <button id="stopBtn" class="circle-btn stop-btn" style="display:none" onclick="stopCharging()">
+                Stop
+            </button>
+        </div>
+    </div>
+
+    <!-- Error Toast -->
+    <div id="errorToast" class="toast toast-top toast-center hidden z-50">
+        <div class="alert alert-error rounded-xl">
+            <span id="errorMsg">Error</span>
+        </div>
+    </div>
+
+    <script>
+    const API_BASE = '/steve/api/demo';
+    let selectedCharger = null;
+    let idTag = null;
+    let timerInterval = null;
+    let startTime = null;
+    let pollInterval = null;
+    let activeTransactionId = null;
+    let stoppedManually = false;
+    let currentStatus = '';
+
+    // --- Init ---
+    async function init() {
+        stoppedManually = !!localStorage.getItem('demo_stopped');
+        restoreTimer();              // Restore startTime FIRST, before loadChargers triggers checkActiveTransactions
+        restoreSessionComplete();
+        await loadChargers();
+        await loadIdTags();
+        startStatusPolling();
+    }
+
+    async function loadChargers() {
+        try {
+            const res = await fetch(`${API_BASE}/chargers`);
+            const chargers = await res.json();
+            const sel = document.getElementById('chargerSelect');
+            sel.innerHTML = '';
+
+            if (chargers.length === 0) {
+                sel.innerHTML = '<option disabled selected>No chargers connected</option>';
+                return;
+            }
+
+            chargers.forEach((cp, i) => {
+                const opt = document.createElement('option');
+                opt.value = cp.chargeBoxId;
+                opt.textContent = cp.chargeBoxId;
+                if (i === 0) opt.selected = true;
+                sel.appendChild(opt);
+            });
+
+            selectedCharger = chargers[0].chargeBoxId;
+
+            const saved = localStorage.getItem('demo_charger');
+            if (saved && chargers.some(c => c.chargeBoxId === saved)) {
+                sel.value = saved;
+                selectedCharger = saved;
+            }
+
+            onChargerChange();
+        } catch (e) {
+            showError('Failed to load chargers');
+        }
+    }
+
+    async function loadIdTags() {
+        try {
+            const res = await fetch(`${API_BASE}/idtags`);
+            const tags = await res.json();
+            if (tags.length > 0) {
+                idTag = tags[0];
+            }
+        } catch (e) {
+            console.error('Failed to load ID tags:', e);
+        }
+    }
+
+    function onChargerChange() {
+        const sel = document.getElementById('chargerSelect');
+        selectedCharger = sel.value;
+        localStorage.setItem('demo_charger', selectedCharger);
+        refreshStatus();
+        checkActiveTransactions();
+    }
+
+    // --- Status ---
+    async function refreshStatus() {
+        if (!selectedCharger) return;
+        try {
+            const res = await fetch(`${API_BASE}/chargers/${selectedCharger}/status`);
+            const data = await res.json();
+            const conn1 = data.connectors.find(c => c.connectorId === 1);
+            updateStatusBadge(conn1 ? conn1.status : 'Unknown');
+        } catch (e) {
+            updateStatusBadge('Offline');
+        }
+    }
+
+    function updateStatusBadge(status) {
+        const badge = document.getElementById('statusBadge');
+        badge.textContent = status || '--';
+        badge.className = 'badge badge-lg text-base px-6 py-4 font-bold ';
+
+        const s = (status || '').toLowerCase();
+        currentStatus = s;
+        if (s === 'available') {
+            badge.className += 'badge-success text-white status-pulse';
+        } else if (s === 'charging' || s === 'occupied') {
+            badge.className += 'badge-info text-white status-pulse-blue';
+        } else if (s === 'preparing' || s === 'finishing' || s === 'suspendedev' || s === 'suspendedevse') {
+            badge.className += 'badge-warning';
+        } else if (s === 'faulted' || s === 'unavailable') {
+            badge.className += 'badge-error text-white';
+        } else {
+            badge.className += 'badge-ghost';
+        }
+
+        const timerCard = document.getElementById('timerCard');
+        if (!timerCard.classList.contains('completed')) {
+            timerCard.className = 'timer-card p-6 text-center mt-4';
+            if (s === 'charging') timerCard.classList.add('charging');
+        }
+
+        // Enable/disable start button based on status
+        const startBtn = document.getElementById('startBtn');
+        if (startBtn.style.display !== 'none') {
+            startBtn.disabled = (s !== 'available');
+        }
+    }
+
+    function startStatusPolling() {
+        if (pollInterval) clearInterval(pollInterval);
+        pollInterval = setInterval(() => {
+            refreshStatus();
+            checkSessionCompleteExpiry();
+            checkActiveTransactions();
+        }, 5000);
+    }
+
+    // --- Transactions ---
+    async function checkActiveTransactions() {
+        if (!selectedCharger) return;
+        try {
+            const res = await fetch(`${API_BASE}/chargers/${selectedCharger}/transactions`);
+            const txIds = await res.json();
+            if (txIds.length > 0 && !activeTransactionId && !stoppedManually) {
+                activeTransactionId = txIds[0];
+                showChargingUI();
+                if (!timerInterval) {
+                    if (!startTime) {
+                        startTime = Date.now();
+                        localStorage.setItem('demo_timer_start', startTime.toString());
+                    }
+                    startTimerTick();
+                }
+            } else if (txIds.length === 0 && activeTransactionId) {
+                activeTransactionId = null;
+                stopTimerAndShow();
+            } else if (txIds.length === 0 && !activeTransactionId && timerInterval && !stoppedManually) {
+                // Timer running but no transaction (e.g. page reloaded after charging ended)
+                stopTimerAndShow();
+            } else if (txIds.length === 0 && stoppedManually) {
+                stoppedManually = false;
+                localStorage.removeItem('demo_stopped');
+            }
+        } catch (e) {
+            console.error('Failed to check transactions:', e);
+        }
+    }
+
+    // --- Button animations ---
+    function switchToButton(showId, hideId) {
+        const show = document.getElementById(showId);
+        const hide = document.getElementById(hideId);
+
+        if (hide.style.display !== 'none') {
+            hide.classList.remove('pop-in');
+            hide.classList.add('pop-out');
+            hide.addEventListener('animationend', function handler() {
+                hide.removeEventListener('animationend', handler);
+                hide.style.display = 'none';
+                hide.classList.remove('pop-out');
+                showButton(show);
+            });
+        } else {
+            showButton(show);
+        }
+    }
+
+    function showButton(btn) {
+        btn.style.display = 'flex';
+        btn.classList.remove('pop-out');
+        btn.classList.add('pop-in');
+    }
+
+    // --- Start/Stop ---
+    async function startCharging() {
+        if (!selectedCharger) return showError('No charger selected');
+        if (!idTag) return showError('No ID tag available');
+
+        const btn = document.getElementById('startBtn');
+        btn.disabled = true;
+        hideSessionComplete();
+        localStorage.removeItem('demo_complete_until');
+        localStorage.removeItem('demo_complete_total');
+        stoppedManually = false;
+        localStorage.removeItem('demo_stopped');
+
+        try {
+            const res = await fetch(`${API_BASE}/chargers/${selectedCharger}/start`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ connectorId: 1, idTag: idTag })
+            });
+            const data = await res.json();
+
+            if (!res.ok) throw new Error(data.message || 'Start failed');
+
+            const accepted = await pollTaskResult(data.taskId);
+            if (!accepted) {
+                throw new Error('Charger rejected the start command');
+            }
+
+            startTime = Date.now();
+            localStorage.setItem('demo_timer_start', startTime.toString());
+            localStorage.setItem('demo_charger', selectedCharger);
+            startTimerTick();
+            showChargingUI();
+
+            setTimeout(async () => {
+                const txRes = await fetch(`${API_BASE}/chargers/${selectedCharger}/transactions`);
+                const txIds = await txRes.json();
+                if (txIds.length > 0) activeTransactionId = txIds[0];
+            }, 2000);
+
+        } catch (e) {
+            showError(e.message);
+            btn.disabled = (currentStatus !== 'available');
+        }
+    }
+
+    async function stopCharging() {
+        if (!selectedCharger) return;
+
+        stoppedManually = true;
+        localStorage.setItem('demo_stopped', '1');
+        stopTimerAndShow();
+
+        try {
+            let txId = activeTransactionId;
+            if (!txId) {
+                const txRes = await fetch(`${API_BASE}/chargers/${selectedCharger}/transactions`);
+                const txIds = await txRes.json();
+                if (txIds.length === 0) return;
+                txId = txIds[0];
+            }
+
+            const res = await fetch(`${API_BASE}/chargers/${selectedCharger}/stop`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ transactionId: txId })
+            });
+            const data = await res.json();
+
+            if (!res.ok) showError(data.message || 'Stop failed');
+        } catch (e) {
+            showError(e.message);
+        }
+    }
+
+    async function pollTaskResult(taskId) {
+        for (let i = 0; i < 10; i++) {
+            await sleep(500);
+            try {
+                const res = await fetch(`${API_BASE}/tasks/${taskId}`);
+                const data = await res.json();
+                if (data.finished) {
+                    const results = Object.values(data.results || {});
+                    if (results.length > 0 && results[0].response) {
+                        return results[0].response.toLowerCase().includes('accepted');
+                    }
+                    return results.length > 0 && !results[0].errorMessage;
+                }
+            } catch (e) { /* retry */ }
+        }
+        return true;
+    }
+
+    // --- Timer ---
+    function startTimerTick() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(updateTimerDisplay, 1000);
+        updateTimerDisplay();
+    }
+
+    function updateTimerDisplay() {
+        if (!startTime) return;
+        const elapsed = Date.now() - startTime;
+        document.getElementById('timerDisplay').textContent = formatTime(elapsed);
+        document.getElementById('timerLabel').textContent = 'Charging...';
+    }
+
+    function stopTimerAndShow() {
+        const elapsed = startTime ? Date.now() - startTime : 0;
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = null;
+        activeTransactionId = null;
+
+        const totalStr = formatTime(elapsed);
+        document.getElementById('timerDisplay').textContent = totalStr;
+        document.getElementById('timerLabel').textContent = 'Completed';
+        document.getElementById('timerCard').className = 'timer-card completed p-6 text-center mt-4';
+        document.getElementById('totalTime').textContent = `Total: ${totalStr}`;
+        showSessionComplete();
+
+        // Auto-hide session complete after 10 seconds
+        const hideAt = Date.now() + 10 * 1000;
+        localStorage.setItem('demo_complete_until', hideAt.toString());
+        localStorage.setItem('demo_complete_total', totalStr);
+
+        // Switch to start button (disabled until Available)
+        switchToButton('startBtn', 'stopBtn');
+        document.getElementById('startBtn').disabled = true;
+
+        startTime = null;
+        localStorage.removeItem('demo_timer_start');
+    }
+
+    // --- Session Complete animations ---
+    function showSessionComplete() {
+        document.getElementById('sessionComplete').classList.add('show');
+    }
+
+    function hideSessionComplete() {
+        document.getElementById('sessionComplete').classList.remove('show');
+    }
+
+    function checkSessionCompleteExpiry() {
+        const until = localStorage.getItem('demo_complete_until');
+        if (!until) return;
+        if (Date.now() >= parseInt(until, 10)) {
+            hideSessionComplete();
+            document.getElementById('timerDisplay').textContent = '00:00:00';
+            document.getElementById('timerLabel').textContent = 'Ready';
+            document.getElementById('timerCard').className = 'timer-card p-6 text-center mt-4';
+            localStorage.removeItem('demo_complete_until');
+            localStorage.removeItem('demo_complete_total');
+        }
+    }
+
+    function restoreSessionComplete() {
+        const until = localStorage.getItem('demo_complete_until');
+        if (!until) return;
+        const remaining = parseInt(until, 10) - Date.now();
+        if (remaining > 0) {
+            const savedTotal = localStorage.getItem('demo_complete_total');
+            if (savedTotal) {
+                document.getElementById('timerDisplay').textContent = savedTotal;
+                document.getElementById('timerLabel').textContent = 'Completed';
+                document.getElementById('totalTime').textContent = `Total: ${savedTotal}`;
+            }
+            showSessionComplete();
+            document.getElementById('timerCard').className = 'timer-card completed p-6 text-center mt-4';
+        } else {
+            localStorage.removeItem('demo_complete_until');
+            localStorage.removeItem('demo_complete_total');
+        }
+    }
+
+    function showChargingUI() {
+        switchToButton('stopBtn', 'startBtn');
+        hideSessionComplete();
+        localStorage.removeItem('demo_complete_until');
+        localStorage.removeItem('demo_complete_total');
+    }
+
+    function restoreTimer() {
+        if (stoppedManually) return;
+        const saved = localStorage.getItem('demo_timer_start');
+        if (saved) {
+            startTime = parseInt(saved, 10);
+            startTimerTick();
+            // Show stop button directly (no animation on restore)
+            document.getElementById('startBtn').style.display = 'none';
+            document.getElementById('stopBtn').style.display = 'flex';
+            hideSessionComplete();
+        }
+    }
+
+    function formatTime(ms) {
+        const totalSec = Math.floor(ms / 1000);
+        const h = Math.floor(totalSec / 3600);
+        const m = Math.floor((totalSec % 3600) / 60);
+        const s = totalSec % 60;
+        return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    }
+
+    // --- Helpers ---
+    function showError(msg) {
+        const toast = document.getElementById('errorToast');
+        document.getElementById('errorMsg').textContent = msg;
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+
+    function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+    // Start
+    init();
+    </script>
+</body>
+</html>
