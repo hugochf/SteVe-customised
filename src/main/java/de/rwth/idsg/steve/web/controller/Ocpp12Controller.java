@@ -21,7 +21,10 @@ package de.rwth.idsg.steve.web.controller;
 import de.rwth.idsg.steve.ocpp.OcppVersion;
 import de.rwth.idsg.steve.service.ChargePointHelperService;
 import de.rwth.idsg.steve.service.ChargePointServiceClient;
+import de.rwth.idsg.steve.service.DiagnosticsScheduleService;
 import de.rwth.idsg.steve.service.OcppTagService;
+import de.rwth.idsg.steve.web.dto.ocpp.DiagnosticsScheduleForm;
+import de.rwth.idsg.steve.web.dto.ocpp.IntervalUnit;
 import de.rwth.idsg.steve.web.dto.ocpp.ChangeAvailabilityParams;
 import de.rwth.idsg.steve.web.dto.ocpp.ChangeConfigurationParams;
 import de.rwth.idsg.steve.web.dto.ocpp.ConfigurationKeyEnum;
@@ -38,8 +41,10 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import jakarta.validation.Valid;
 
@@ -58,6 +63,7 @@ public class Ocpp12Controller {
     @Autowired protected ChargePointHelperService chargePointHelperService;
     @Autowired protected OcppTagService ocppTagService;
     @Autowired protected ChargePointServiceClient chargePointServiceClient;
+    @Autowired protected DiagnosticsScheduleService diagnosticsScheduleService;
 
     protected static final String PARAMS = "params";
 
@@ -69,6 +75,7 @@ public class Ocpp12Controller {
     protected static final String CHANGE_CONF_PATH = "/ChangeConfiguration";
     private static final String CLEAR_CACHE_PATH = "/ClearCache";
     private static final String GET_DIAG_PATH = "/GetDiagnostics";
+    private static final String GET_DIAG_INTERVAL_PATH = "/GetDiagnosticsInterval";
     private static final String REMOTE_START_TX_PATH = "/RemoteStartTransaction";
     private static final String REMOTE_STOP_TX_PATH = "/RemoteStopTransaction";
     private static final String RESET_PATH = "/Reset";
@@ -95,7 +102,11 @@ public class Ocpp12Controller {
 
     protected void setCommonAttributes(Model model) {
         model.addAttribute("cpList", chargePointHelperService.getChargePoints(OcppVersion.V_12));
-        model.addAttribute("opVersion", "v1.2");
+        model.addAttribute("opVersion", getOpVersion());
+    }
+
+    protected String getOpVersion() {
+        return "v1.2";
     }
 
     protected Map<String, String> getConfigurationKeys(ConfigurationKeyReadWriteEnum confEnum) {
@@ -233,6 +244,57 @@ public class Ocpp12Controller {
             return getPrefix() + GET_DIAG_PATH;
         }
         return REDIRECT_TASKS_PATH + chargePointServiceClient.getDiagnostics(params);
+    }
+
+    // -------------------------------------------------------------------------
+    // Get Diagnostics (Interval): a server-side recurring schedule, since OCPP's
+    // GetDiagnostics is one-shot only.
+    // -------------------------------------------------------------------------
+
+    @RequestMapping(value = GET_DIAG_INTERVAL_PATH, method = RequestMethod.GET)
+    public String getGetDiagInterval(Model model) {
+        setCommonAttributesForDiagInterval(model);
+        model.addAttribute(PARAMS, new DiagnosticsScheduleForm());
+        return getPrefix() + GET_DIAG_INTERVAL_PATH;
+    }
+
+    @RequestMapping(value = GET_DIAG_INTERVAL_PATH, method = RequestMethod.POST)
+    public String postGetDiagInterval(@Valid @ModelAttribute(PARAMS) DiagnosticsScheduleForm params,
+                                      BindingResult result, Model model) {
+        if (result.hasErrors()) {
+            setCommonAttributesForDiagInterval(model);
+            return getPrefix() + GET_DIAG_INTERVAL_PATH;
+        }
+        diagnosticsScheduleService.save(params);
+        return redirectToDiagInterval();
+    }
+
+    @RequestMapping(value = GET_DIAG_INTERVAL_PATH + "/{pk}/delete", method = RequestMethod.POST)
+    public String deleteDiagInterval(@PathVariable("pk") int pk) {
+        diagnosticsScheduleService.delete(pk);
+        return redirectToDiagInterval();
+    }
+
+    @RequestMapping(value = GET_DIAG_INTERVAL_PATH + "/{pk}/toggle", method = RequestMethod.POST)
+    public String toggleDiagInterval(@PathVariable("pk") int pk, @RequestParam("enabled") boolean enabled) {
+        diagnosticsScheduleService.setEnabled(pk, enabled);
+        return redirectToDiagInterval();
+    }
+
+    @RequestMapping(value = GET_DIAG_INTERVAL_PATH + "/{pk}/test", method = RequestMethod.POST)
+    public String testDiagInterval(@PathVariable("pk") int pk) {
+        diagnosticsScheduleService.testNow(pk);
+        return redirectToDiagInterval();
+    }
+
+    private void setCommonAttributesForDiagInterval(Model model) {
+        setCommonAttributes(model);
+        model.addAttribute("schedules", diagnosticsScheduleService.getOverview());
+        model.addAttribute("intervalUnits", IntervalUnit.values());
+    }
+
+    private String redirectToDiagInterval() {
+        return "redirect:/manager/operations/" + getOpVersion() + GET_DIAG_INTERVAL_PATH;
     }
 
     @RequestMapping(value = REMOTE_START_TX_PATH, method = RequestMethod.POST)

@@ -92,7 +92,12 @@ public class Ocpp16Controller extends Ocpp15Controller {
     protected void setCommonAttributes(Model model) {
         List<RegistrationStatus> inStatusFilter = Arrays.asList(RegistrationStatus.ACCEPTED, RegistrationStatus.PENDING);
         model.addAttribute("cpList", chargePointHelperService.getChargePoints(OcppVersion.V_16, inStatusFilter));
-        model.addAttribute("opVersion", "v1.6");
+        model.addAttribute("opVersion", getOpVersion());
+    }
+
+    @Override
+    protected String getOpVersion() {
+        return "v1.6";
     }
 
     @Override

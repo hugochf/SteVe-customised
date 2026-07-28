@@ -27,6 +27,7 @@
             <li><a href="${ctxPath}/manager/operations/${opVersion}/ChangeConfiguration">Change Configuration</a></li>
             <li><a href="${ctxPath}/manager/operations/${opVersion}/ClearCache">Clear Cache</a></li>
             <li><a href="${ctxPath}/manager/operations/${opVersion}/GetDiagnostics">Get Diagnostics</a></li>
+            <li><a href="${ctxPath}/manager/operations/${opVersion}/GetDiagnosticsInterval">Get Diagnostics (Interval)</a></li>
             <li><a href="${ctxPath}/manager/operations/${opVersion}/RemoteStartTransaction">Remote Start Transaction</a></li>
             <li><a href="${ctxPath}/manager/operations/${opVersion}/RemoteStopTransaction">Remote Stop Transaction</a></li>
             <li><a href="${ctxPath}/manager/operations/${opVersion}/Reset">Reset</a></li>

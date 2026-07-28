@@ -66,7 +66,12 @@ public class Ocpp15Controller extends Ocpp12Controller {
     @Override
     protected void setCommonAttributes(Model model) {
         model.addAttribute("cpList", chargePointHelperService.getChargePoints(OcppVersion.V_15));
-        model.addAttribute("opVersion", "v1.5");
+        model.addAttribute("opVersion", getOpVersion());
+    }
+
+    @Override
+    protected String getOpVersion() {
+        return "v1.5";
     }
 
     @Override

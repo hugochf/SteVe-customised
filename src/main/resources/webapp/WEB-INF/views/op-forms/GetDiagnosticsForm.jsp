@@ -37,5 +37,6 @@
             </td>
         </tr>
         <tr><td></td><td><div class="submit-button"><input type="submit" value="Perform"></div></td></tr>
+        <tr><td></td><td><span class="tinyDesc">Need this to repeat automatically? <a href="${ctxPath}/manager/operations/${opVersion}/GetDiagnosticsInterval">Schedule a recurring Get Diagnostics &raquo;</a></span></td></tr>
     </table>
 </form:form>
