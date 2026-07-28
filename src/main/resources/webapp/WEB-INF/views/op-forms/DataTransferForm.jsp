@@ -27,5 +27,9 @@
         <tr><td>Message ID (String):</td><td><form:input path="messageId" placeholder="optional" /></td></tr>
         <tr><td>Data (Text):</td><td><form:textarea path="data" placeholder="optional" /></td></tr>
         <tr><td></td><td><div class="submit-button"><input type="submit" value="Perform"></div></td></tr>
+        <%-- the recurring variant exists for OCPP 1.6 only, so do not link it from the 1.5 page --%>
+        <c:if test="${opVersion eq 'v1.6'}">
+            <tr><td></td><td><span class="tinyDesc">Need this to repeat automatically? <a href="${ctxPath}/manager/operations/${opVersion}/DataTransferInterval">Schedule a recurring Data Transfer &raquo;</a></span></td></tr>
+        </c:if>
     </table>
 </form:form>

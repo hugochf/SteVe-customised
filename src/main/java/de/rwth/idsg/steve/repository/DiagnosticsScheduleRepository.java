@@ -68,7 +68,17 @@ public interface DiagnosticsScheduleRepository {
      */
     boolean claim(int diagnosticsSchedulePk, DateTime expectedNextFireAt, DateTime newNextFireAt, DateTime now);
 
-    void recordDispatch(int diagnosticsSchedulePk, Integer taskId, String status, String error);
+    /**
+     * Marks a run as in-flight. Called before the request goes out, so the async response callback
+     * can never be overtaken by this write.
+     */
+    void startDispatch(int diagnosticsSchedulePk, DateTime now);
+
+    /** Records only the task id, so a callback that has already landed is not overwritten. */
+    void setLastTaskId(int diagnosticsSchedulePk, Integer taskId);
+
+    /** Records only the outcome. Leaves last_task_id alone. */
+    void recordOutcome(int diagnosticsSchedulePk, String status, String error);
 
     /** Records the upload verdict and resets or advances the failure counter. */
     void recordUploadOutcome(int diagnosticsSchedulePk, String uploadStatus, boolean success);

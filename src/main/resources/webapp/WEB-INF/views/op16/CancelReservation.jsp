@@ -42,6 +42,7 @@
 	<li><a href="${ctxPath}/manager/operations/${opVersion}/ReserveNow">Reserve Now</a></li>
 	<li><a class="highlight" href="${ctxPath}/manager/operations/${opVersion}/CancelReservation">Cancel Reservation</a></li>
 	<li><a href="${ctxPath}/manager/operations/${opVersion}/DataTransfer">Data Transfer</a></li>
+	<li><a href="${ctxPath}/manager/operations/${opVersion}/DataTransferInterval">Data Transfer (Interval)</a></li>
 	<li><a href="${ctxPath}/manager/operations/${opVersion}/GetConfiguration">Get Configuration</a></li>
 	<li><a href="${ctxPath}/manager/operations/${opVersion}/GetLocalListVersion">Get Local List Version</a></li>
 	<li><a href="${ctxPath}/manager/operations/${opVersion}/SendLocalList">Send Local List</a></li>

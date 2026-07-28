@@ -210,17 +210,38 @@ public class DiagnosticsScheduleRepositoryImpl implements DiagnosticsScheduleRep
     }
 
     @Override
-    public void recordDispatch(int diagnosticsSchedulePk, Integer taskId, String status, String error) {
-        var now = DateTime.now();
+    public void startDispatch(int diagnosticsSchedulePk, DateTime now) {
         ctx.update(DIAGNOSTICS_SCHEDULE)
-           .set(DIAGNOSTICS_SCHEDULE.LAST_TASK_ID, taskId)
-           .set(DIAGNOSTICS_SCHEDULE.LAST_STATUS, status)
-           .set(DIAGNOSTICS_SCHEDULE.LAST_ERROR, error)
-           // only wait for an upload verdict if the request actually went out
-           .set(DIAGNOSTICS_SCHEDULE.AWAITING_UPLOAD_SINCE, error == null ? now : null)
+           .set(DIAGNOSTICS_SCHEDULE.LAST_TASK_ID, (Integer) null)
+           .set(DIAGNOSTICS_SCHEDULE.LAST_STATUS, "SENT")
+           .set(DIAGNOSTICS_SCHEDULE.LAST_ERROR, (String) null)
+           .set(DIAGNOSTICS_SCHEDULE.AWAITING_UPLOAD_SINCE, now)
            .set(DIAGNOSTICS_SCHEDULE.UPDATED_AT, now)
            .where(DIAGNOSTICS_SCHEDULE.DIAGNOSTICS_SCHEDULE_PK.eq(diagnosticsSchedulePk))
            .execute();
+    }
+
+    @Override
+    public void setLastTaskId(int diagnosticsSchedulePk, Integer taskId) {
+        ctx.update(DIAGNOSTICS_SCHEDULE)
+           .set(DIAGNOSTICS_SCHEDULE.LAST_TASK_ID, taskId)
+           .set(DIAGNOSTICS_SCHEDULE.UPDATED_AT, DateTime.now())
+           .where(DIAGNOSTICS_SCHEDULE.DIAGNOSTICS_SCHEDULE_PK.eq(diagnosticsSchedulePk))
+           .execute();
+    }
+
+    @Override
+    public void recordOutcome(int diagnosticsSchedulePk, String status, String error) {
+        var now = DateTime.now();
+        var q = ctx.update(DIAGNOSTICS_SCHEDULE)
+                   .set(DIAGNOSTICS_SCHEDULE.LAST_STATUS, status)
+                   .set(DIAGNOSTICS_SCHEDULE.LAST_ERROR, error)
+                   .set(DIAGNOSTICS_SCHEDULE.UPDATED_AT, now);
+        if (error != null) {
+            // the request never reached the charger, so no upload verdict is coming
+            q = q.set(DIAGNOSTICS_SCHEDULE.AWAITING_UPLOAD_SINCE, (DateTime) null);
+        }
+        q.where(DIAGNOSTICS_SCHEDULE.DIAGNOSTICS_SCHEDULE_PK.eq(diagnosticsSchedulePk)).execute();
     }
 
     @Override

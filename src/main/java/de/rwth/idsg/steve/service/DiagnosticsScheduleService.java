@@ -23,6 +23,7 @@ import de.rwth.idsg.steve.ocpp.OcppCallback;
 import de.rwth.idsg.steve.ocpp.OcppVersion;
 import de.rwth.idsg.steve.ocpp.ws.data.OcppJsonError;
 import de.rwth.idsg.steve.repository.DiagnosticsScheduleRepository;
+import de.rwth.idsg.steve.repository.TaskStore;
 import de.rwth.idsg.steve.repository.dto.ChargePointSelect;
 import de.rwth.idsg.steve.repository.dto.DiagnosticsScheduleOverview;
 import de.rwth.idsg.steve.web.dto.ocpp.DiagnosticsScheduleForm;
@@ -73,15 +74,36 @@ public class DiagnosticsScheduleService {
     static final String STATUS_AUTO_PAUSED = "AUTO_PAUSED_UPLOAD_FAILED";
     static final String UPLOAD_STATUS_UNKNOWN = "UNKNOWN_NO_NOTIFICATION";
 
+    /**
+     * TaskStore is an in-memory map that is never purged automatically. A recurring schedule adds an
+     * entry per run (288/day at a 5 minute interval), so without this it grows until restart.
+     */
+    private static final Duration TASK_CLEANUP_PERIOD = Duration.ofHours(24);
+
     private final DiagnosticsScheduleRepository repository;
     private final ChargePointHelperService chargePointHelperService;
     private final ChargePointServiceClient chargePointServiceClient;
     private final DelegatingTaskScheduler asyncTaskScheduler;
+    private final TaskStore taskStore;
 
     @PostConstruct
     public void init() {
         asyncTaskScheduler.scheduleAtFixedRate(this::tick, Instant.now().plus(TICK_PERIOD), TICK_PERIOD);
+        asyncTaskScheduler.scheduleAtFixedRate(this::purgeFinishedTasks,
+            Instant.now().plus(TASK_CLEANUP_PERIOD), TASK_CLEANUP_PERIOD);
         log.info("Diagnostics schedule ticker started, period {}s", TICK_PERIOD.toSeconds());
+    }
+
+    private void purgeFinishedTasks() {
+        try {
+            int before = taskStore.getOverview().size();
+            taskStore.clearFinished();
+            int after = taskStore.getOverview().size();
+            log.info("Purged {} finished task(s) from the in-memory task store, {} remaining",
+                before - after, after);
+        } catch (Exception e) {
+            log.error("Failed to purge finished tasks", e);
+        }
     }
 
     /**
@@ -143,7 +165,7 @@ public class DiagnosticsScheduleService {
 
         ChargePointSelect cp = resolve(r.getChargeBoxId());
         if (cp == null) {
-            repository.recordDispatch(pk, null, STATUS_CP_UNAVAILABLE,
+            repository.recordOutcome(pk, STATUS_CP_UNAVAILABLE,
                 "Charge point is not registered/accepted, or has never connected");
             return;
         }
@@ -155,12 +177,17 @@ public class DiagnosticsScheduleService {
         params.setRetryInterval(r.getRetryInterval());
         // start/stop stay null on purpose: those bound the OCPP log-data range, not our schedule.
 
+        // Mark in-flight BEFORE sending. The callback is asynchronous and a fast charger can reply
+        // before getDiagnostics() even returns, so this must not run afterwards or it would
+        // overwrite the outcome the callback just recorded.
+        repository.startDispatch(pk, now);
         try {
             int taskId = chargePointServiceClient.getDiagnostics(params, new ScheduleCallback(pk));
-            repository.recordDispatch(pk, taskId, STATUS_SENT, null);
+            // touches last_task_id only, so an already-landed callback outcome survives
+            repository.setLastTaskId(pk, taskId);
         } catch (Exception e) {
             log.error("Failed to dispatch GetDiagnostics for chargeBoxId '{}'", r.getChargeBoxId(), e);
-            repository.recordDispatch(pk, null, STATUS_DISPATCH_FAILED, e.getMessage());
+            repository.recordOutcome(pk, STATUS_DISPATCH_FAILED, e.getMessage());
         }
     }
 
@@ -253,18 +280,18 @@ public class DiagnosticsScheduleService {
         @Override
         public void success(String chargeBoxId, String fileName) {
             // An empty fileName is legitimate: it means the charger had nothing to upload.
-            repository.recordDispatch(diagnosticsSchedulePk, null,
+            repository.recordOutcome(diagnosticsSchedulePk,
                 (fileName == null || fileName.isEmpty()) ? "ACCEPTED_NO_FILE" : "ACCEPTED_" + fileName, null);
         }
 
         @Override
         public void success(String chargeBoxId, OcppJsonError error) {
-            repository.recordDispatch(diagnosticsSchedulePk, null, STATUS_DISPATCH_FAILED, error.toString());
+            repository.recordOutcome(diagnosticsSchedulePk, STATUS_DISPATCH_FAILED, error.toString());
         }
 
         @Override
         public void failed(String chargeBoxId, Exception e) {
-            repository.recordDispatch(diagnosticsSchedulePk, null, STATUS_DISPATCH_FAILED, e.getMessage());
+            repository.recordOutcome(diagnosticsSchedulePk, STATUS_DISPATCH_FAILED, e.getMessage());
         }
     }
 

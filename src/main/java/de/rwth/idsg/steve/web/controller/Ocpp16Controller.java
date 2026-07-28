@@ -20,12 +20,15 @@ package de.rwth.idsg.steve.web.controller;
 
 import de.rwth.idsg.steve.ocpp.OcppVersion;
 import de.rwth.idsg.steve.repository.ChargingProfileRepository;
+import de.rwth.idsg.steve.service.DataTransferScheduleService;
 import de.rwth.idsg.steve.web.dto.ocpp.ChangeConfigurationParams;
 import de.rwth.idsg.steve.web.dto.ocpp.ClearChargingProfileParams;
 import de.rwth.idsg.steve.web.dto.ocpp.ConfigurationKeyEnum;
 import de.rwth.idsg.steve.web.dto.ocpp.ConfigurationKeyReadWriteEnum;
+import de.rwth.idsg.steve.web.dto.ocpp.DataTransferScheduleForm;
 import de.rwth.idsg.steve.web.dto.ocpp.GetCompositeScheduleParams;
 import de.rwth.idsg.steve.web.dto.ocpp.GetConfigurationParams;
+import de.rwth.idsg.steve.web.dto.ocpp.IntervalUnit;
 import de.rwth.idsg.steve.web.dto.ocpp.SetChargingProfileParams;
 import de.rwth.idsg.steve.web.dto.ocpp.TriggerMessageParams;
 import ocpp.cs._2015._10.RegistrationStatus;
@@ -34,8 +37,10 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import jakarta.validation.Valid;
 
@@ -56,6 +61,7 @@ import static de.rwth.idsg.steve.web.dto.ocpp.ConfigurationKeyReadWriteEnum.RW;
 public class Ocpp16Controller extends Ocpp15Controller {
 
     @Autowired private ChargingProfileRepository chargingProfileRepository;
+    @Autowired private DataTransferScheduleService dataTransferScheduleService;
 
     // -------------------------------------------------------------------------
     // Paths
@@ -65,6 +71,7 @@ public class Ocpp16Controller extends Ocpp15Controller {
     private static final String CLEAR_CHARGING_PATH = "/ClearChargingProfile";
     private static final String SET_CHARGING_PATH = "/SetChargingProfile";
     private static final String TRIGGER_MESSAGE_PATH = "/TriggerMessage";
+    private static final String DATA_TRANSFER_INTERVAL_PATH = "/DataTransferInterval";
 
     // -------------------------------------------------------------------------
     // Helpers
@@ -199,6 +206,58 @@ public class Ocpp16Controller extends Ocpp15Controller {
             return getPrefix() + TRIGGER_MESSAGE_PATH;
         }
         return REDIRECT_TASKS_PATH + chargePointServiceClient.triggerMessage(params);
+    }
+
+    // -------------------------------------------------------------------------
+    // Data Transfer (Interval): a server-side recurring schedule that archives every reply,
+    // since OCPP's DataTransfer is one-shot and the reply is otherwise only held in memory.
+    // Declared here (not in Ocpp15Controller) because only OCPP 1.6 is deployed in practice.
+    // -------------------------------------------------------------------------
+
+    @RequestMapping(value = DATA_TRANSFER_INTERVAL_PATH, method = RequestMethod.GET)
+    public String getDataTransferInterval(Model model) {
+        setCommonAttributesForDataTransferInterval(model);
+        model.addAttribute(PARAMS, new DataTransferScheduleForm());
+        return getPrefix() + DATA_TRANSFER_INTERVAL_PATH;
+    }
+
+    @RequestMapping(value = DATA_TRANSFER_INTERVAL_PATH, method = RequestMethod.POST)
+    public String postDataTransferInterval(@Valid @ModelAttribute(PARAMS) DataTransferScheduleForm params,
+                                           BindingResult result, Model model) {
+        if (result.hasErrors()) {
+            setCommonAttributesForDataTransferInterval(model);
+            return getPrefix() + DATA_TRANSFER_INTERVAL_PATH;
+        }
+        dataTransferScheduleService.save(params);
+        return redirectToDataTransferInterval();
+    }
+
+    @RequestMapping(value = DATA_TRANSFER_INTERVAL_PATH + "/{pk}/delete", method = RequestMethod.POST)
+    public String deleteDataTransferInterval(@PathVariable("pk") int pk) {
+        dataTransferScheduleService.delete(pk);
+        return redirectToDataTransferInterval();
+    }
+
+    @RequestMapping(value = DATA_TRANSFER_INTERVAL_PATH + "/{pk}/toggle", method = RequestMethod.POST)
+    public String toggleDataTransferInterval(@PathVariable("pk") int pk, @RequestParam("enabled") boolean enabled) {
+        dataTransferScheduleService.setEnabled(pk, enabled);
+        return redirectToDataTransferInterval();
+    }
+
+    @RequestMapping(value = DATA_TRANSFER_INTERVAL_PATH + "/{pk}/test", method = RequestMethod.POST)
+    public String testDataTransferInterval(@PathVariable("pk") int pk) {
+        dataTransferScheduleService.testNow(pk);
+        return redirectToDataTransferInterval();
+    }
+
+    private void setCommonAttributesForDataTransferInterval(Model model) {
+        setCommonAttributes(model);
+        model.addAttribute("schedules", dataTransferScheduleService.getOverview());
+        model.addAttribute("intervalUnits", IntervalUnit.values());
+    }
+
+    private String redirectToDataTransferInterval() {
+        return "redirect:/manager/operations/" + getOpVersion() + DATA_TRANSFER_INTERVAL_PATH;
     }
 
     @RequestMapping(value = SET_CHARGING_PATH, method = RequestMethod.POST)
